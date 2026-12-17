@@ -35,7 +35,7 @@ dependencies:
 
   # Offline Local Notifications & Timezone Scheduling
   flutter_local_notifications: ^19.5.0
-  timezone: ^0.11.0
+  timezone: ^0.10.1
 
   # Communication Intents (No SEND_SMS!) & Offline PDF / CSV Export
   url_launcher: ^6.3.3
