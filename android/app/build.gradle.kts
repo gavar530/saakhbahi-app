@@ -23,11 +23,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
-    defaultConfig {
+defaultConfig {
         // Keep applicationId fixed forever across all Play Store & GitHub updates.
         applicationId = "com.saakhbahi.app"
         minSdk = 26       // Android 8.0+
@@ -66,4 +62,10 @@ android {
 
 flutter {
     source = "../.."
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
