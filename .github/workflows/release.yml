@@ -1,0 +1,50 @@
+name: Build & Auto Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Fix Gradle Permissions
+        run: |
+          if [ -f "android/gradlew" ]; then chmod +x android/gradlew; fi
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Generate Localization & Code
+        run: |
+          if [ -f "l10n.yaml" ]; then flutter gen-l10n; fi
+          if grep -q "build_runner" pubspec.yaml; then dart run build_runner build --delete-conflicting-outputs; fi
+
+      - name: Build Release APK
+        run: flutter build apk --release
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/app-release.apk
+          generate_release_notes: true

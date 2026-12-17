@@ -1,0 +1,5 @@
+# Copy this file to android/key.properties locally (NEVER commit key.properties or *.jks to Git!)
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=saakhbahi_release
+storeFile=/absolute/path/to/saakhbahi-release.jks

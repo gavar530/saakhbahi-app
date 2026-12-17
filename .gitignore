@@ -1,0 +1,24 @@
+# Flutter / Dart build artifacts
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android signing keys & secrets (NEVER commit!)
+android/key.properties
+*.jks
+*.keystore
+*.p12
+
+# Local databases & encrypted backups
+*.db
+*.db-wal
+*.db-shm
+*.sbahi
+*.sbak
+
+# IDE
+.idea/
+.vscode/
+*.iml
