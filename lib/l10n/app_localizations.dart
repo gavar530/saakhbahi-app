@@ -1414,6 +1414,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connect a SaakhBahi peer via QR first in Settings > Connect (QR).'**
   String get noPeersForShareMsg;
+
+  /// No description provided for @altPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternate Phone'**
+  String get altPhoneLabel;
 }
 
 class _AppLocalizationsDelegate

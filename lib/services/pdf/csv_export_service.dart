@@ -45,8 +45,7 @@ class CsvExportService {
   }
 
   static String _escapeCsvCell(String raw) {
-    var safe = raw.replaceAll('', ' ').replaceAll('
-', ' ');
+    var safe = raw.replaceAll('\r', ' ').replaceAll('\n', ' ');
     // Mitigate Excel formula injection (=, +, -, @)
     if (safe.isNotEmpty && '=+-@'.contains(safe[0])) {
       safe = "'$safe";

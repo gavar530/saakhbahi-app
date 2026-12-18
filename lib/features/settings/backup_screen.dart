@@ -69,7 +69,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   Future<void> _chooseFolder() async {
-    final selected = await FilePicker.platform.getDirectoryPath();
+    final selected = await FilePicker.getDirectoryPath();
     if (selected == null) return;
     await ref.read(keyManagerProvider).setBackupFolder(selected);
     await _loadBackupSettings();
@@ -139,8 +139,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   Future<void> _restoreFromFile() async {
     final l10n = AppLocalizations.of(context);
-    final picked = await FilePicker.platform.pickFiles(type: FileType.any);
-    final path = picked?.files.single.path;
+    final picked = await FilePicker.pickFiles(type: FileType.any);
+    final path = (picked?.isNotEmpty ?? false) ? picked!.first.path : null;
     if (path == null) return;
 
     final file = File(path);

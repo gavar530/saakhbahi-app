@@ -703,4 +703,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get noPeersForShareMsg =>
       'पहले Settings > कनेक्ट (QR) में जाकर किसी साखबही यूज़र को जोड़ें।';
+
+  @override
+  String get altPhoneLabel => 'वैकल्पिक फ़ोन';
 }

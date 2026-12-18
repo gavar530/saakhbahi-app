@@ -53,7 +53,7 @@ class AppDatabase extends _$AppDatabase {
             'SQLite3MultipleCiphers is not loaded. Refusing to open unencrypted database.',
           );
         }
-        rawDb.execute("PRAGMA key = "x'$encryptionKeyHex'";");
+        rawDb.execute("PRAGMA key = \"x'$encryptionKeyHex'\";");
         rawDb.select('SELECT count(*) FROM sqlite_master;');
         rawDb.execute('PRAGMA foreign_keys = ON;');
         rawDb.execute('PRAGMA journal_mode = WAL;');

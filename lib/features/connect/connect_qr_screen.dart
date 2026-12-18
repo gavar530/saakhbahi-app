@@ -80,11 +80,7 @@ class _ConnectQrScreenState extends ConsumerState<ConnectQrScreen> {
         builder: (ctx) => AlertDialog(
           title: Text(l10n.peerConnectedTitle),
           content: Text(
-            '${peerIdCard.displayName}
-
-${l10n.securityCodeLabel}: $code
-
-${l10n.verifySecurityCodeHint}',
+            '${peerIdCard.displayName}\n\n${l10n.securityCodeLabel}: $code\n\n${l10n.verifySecurityCodeHint}',
           ),
           actions: [
             FilledButton(
@@ -107,8 +103,8 @@ ${l10n.verifySecurityCodeHint}',
 
   Future<void> _importSbahiFile() async {
     final l10n = AppLocalizations.of(context);
-    final picked = await FilePicker.platform.pickFiles(type: FileType.any);
-    final path = picked?.files.single.path;
+    final picked = await FilePicker.pickFiles(type: FileType.any);
+    final path = (picked?.isNotEmpty ?? false) ? picked!.first.path : null;
     if (path == null) return;
 
     try {

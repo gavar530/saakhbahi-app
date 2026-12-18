@@ -219,5 +219,6 @@
   "calendarViewTitle": "भुगतान कैलेंडर",
   "shareSbahiToPeerBtn": "कनेक्टेड यूज़र को .sbahi भेजें",
   "selectPeerDialogTitle": "कनेक्टेड यूज़र चुनें",
-  "noPeersForShareMsg": "पहले Settings > कनेक्ट (QR) में जाकर किसी साखबही यूज़र को जोड़ें।"
+  "noPeersForShareMsg": "पहले Settings > कनेक्ट (QR) में जाकर किसी साखबही यूज़र को जोड़ें।",
+  "altPhoneLabel": "वैकल्पिक फ़ोन"
 }

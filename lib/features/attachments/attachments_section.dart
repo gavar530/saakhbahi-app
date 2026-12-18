@@ -100,11 +100,11 @@ class _AttachmentsSectionState extends ConsumerState<AttachmentsSection> {
 
   Future<void> _addDocument() async {
     if (!await _confirmConsentIfRequired()) return;
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
     );
-    final path = result?.files.single.path;
+    final path = (result?.isNotEmpty ?? false) ? result!.first.path : null;
     if (path == null) return;
 
     final ext = p.extension(path).toLowerCase();

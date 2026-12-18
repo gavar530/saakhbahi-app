@@ -61,3 +61,6 @@ hooks:
 flutter:
   uses-material-design: true
   generate: true
+
+dependency_overrides:
+  image: 4.5.4

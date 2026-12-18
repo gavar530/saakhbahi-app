@@ -703,4 +703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noPeersForShareMsg =>
       'Connect a SaakhBahi peer via QR first in Settings > Connect (QR).';
+
+  @override
+  String get altPhoneLabel => 'Alternate Phone';
 }

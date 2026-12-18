@@ -226,5 +226,6 @@
   "calendarViewTitle": "Due Date Calendar",
   "shareSbahiToPeerBtn": "Share .sbahi to Connected Peer",
   "selectPeerDialogTitle": "Select Connected Peer",
-  "noPeersForShareMsg": "Connect a SaakhBahi peer via QR first in Settings > Connect (QR)."
+  "noPeersForShareMsg": "Connect a SaakhBahi peer via QR first in Settings > Connect (QR).",
+  "altPhoneLabel": "Alternate Phone"
 }
