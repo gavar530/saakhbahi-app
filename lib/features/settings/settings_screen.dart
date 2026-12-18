@@ -1,3 +1,7 @@
+import '../app_share/app_share_and_devices_screen.dart';
+import '../cloud_backup/cloud_backup_hub_screen.dart';
+import '../contacts/encrypted_contacts_picker_screen.dart';
+import '../self_profile/ui/self_profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -96,6 +100,38 @@ class SettingsScreen extends ConsumerWidget {
                 },
               ),
               const Divider(),
+              ListTile(
+                leading: const Icon(Icons.person_outline),
+                title: const Text('My Profile Vault / मेरी प्रोफ़ाइल'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const SelfProfileScreen()),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.cloud_upload_outlined),
+                title: const Text('Cloud Backup Hub / क्लाउड बैकअप'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const CloudBackupHubScreen()),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.contacts_outlined),
+                title: const Text('Encrypted Contacts / कॉन्टैक्ट्स'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const EncryptedContactsPickerScreen()),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.share_outlined),
+                title: const Text('Share App & Devices / शेयर व डिवाइस'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => AppShareAndDevicesScreen(
+                      githubReleaseUrl: 'https://github.com/gavar530/saakhbahi-app/releases/latest',
+                    ),
+                  ),
+                ),
+              ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.backup_outlined),

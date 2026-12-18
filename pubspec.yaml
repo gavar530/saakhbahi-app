@@ -1,7 +1,7 @@
 name: saakhbahi
 description: "साखबही (SaakhBahi) — पूरी तरह ऑफलाइन, एन्क्रिप्टेड निजी हिसाब-किताब और उधार रिकॉर्ड ऐप।"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: '>=3.10.0 <4.0.0'
@@ -45,6 +45,8 @@ dependencies:
   # Serverless App-to-App QR Connection
   qr_flutter: ^4.1.0
   mobile_scanner: ^7.4.2
+  flutter_contacts: ^2.0.2
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:
