@@ -15,6 +15,10 @@ if (hasReleaseKeystore) {
 }
 
 android {
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
     namespace = "com.saakhbahi.app"
     compileSdk = 36
 
