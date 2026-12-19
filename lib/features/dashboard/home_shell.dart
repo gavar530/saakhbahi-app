@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/money/money.dart';
 import '../../core/security/app_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -518,10 +519,10 @@ class _LiveDashboardViewState extends ConsumerState<_LiveDashboardView>
 
     final receive = totals.totalToReceive;
     final give = totals.totalToGive;
-    final net = receive - give;
-    final isPositive = receive >= give;
-    final recvD = receive.toDouble();
-    final giveD = give.toDouble();
+    final netPaise = receive.paise - give.paise;
+    final isPositive = netPaise >= 0;
+    final recvD = receive.paise.toDouble();
+    final giveD = give.paise.toDouble();
     final sum = recvD + giveD;
     final ratio = sum <= 0 ? 0.0 : (recvD / sum).clamp(0.0, 1.0).toDouble();
 
@@ -609,7 +610,9 @@ class _LiveDashboardViewState extends ConsumerState<_LiveDashboardView>
 
     final hero = _HeroCard(
       netLabel: t.netBalance,
-      netText: _mask(net.formatInr()),
+      netText: _mask(
+        '${netPaise < 0 ? '-' : ''}${Money(netPaise.abs()).formatInr()}',
+      ),
       isPositive: isPositive,
       receiveLabel: l10n.moneyToReceive,
       receiveText: _mask(receive.formatInr()),
