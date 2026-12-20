@@ -1,6 +1,20 @@
 import 'package:drift/drift.dart';
 
-/// 1. User's optional personal profile and app preferences.
+// =============================================================================
+// SaakhBahi — Drift table definitions (schema v2)
+//
+// v1 -> v2 changes (all non-destructive, applied by MigrationManager):
+//   • loans.closed_at   : date the loan became fully settled (null while open)
+//   • peers.revoked_at  : peer revoked without deleting message history
+//                         (message hashes must stay, they give replay protection)
+// Indexes and integrity triggers live in schema_sql.dart (single source of
+// truth, installed on create AND on every upgrade).
+//
+// After editing this file run:
+//   dart run build_runner build --delete-conflicting-outputs
+// =============================================================================
+
+/// 1. User's optional personal profile and app preferences (single row).
 class UserProfiles extends Table {
   @override
   String get tableName => 'user_profile';
@@ -80,7 +94,12 @@ class Loans extends Table {
   TextColumn get witnessName => text().nullable()();
 
   /// 'pending', 'partially_paid', 'overdue', 'paid'
+  /// (derived value — maintained by AppDatabase.recomputeLoanStatus /
+  /// refreshAllLoanStatuses, never edit by hand)
   TextColumn get status => text().withDefault(const Constant('pending'))();
+
+  /// v2: date the loan became fully settled. Null while the loan is open.
+  DateTimeColumn get closedAt => dateTime().nullable()();
   BoolColumn get isDeleted => boolean().withDefault(const Constant(false))();
   DateTimeColumn get deletedAt => dateTime().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
@@ -129,6 +148,8 @@ class Attachments extends Table {
 }
 
 /// 6. Local notification reminders for loan due dates.
+///
+/// notification_id is deterministic: AppDatabase.reminderNotificationId(loanId, offsetDays).
 class Reminders extends Table {
   @override
   String get tableName => 'reminders';
@@ -154,6 +175,10 @@ class Peers extends Table {
   TextColumn get publicKeyX25519 => text()();
   TextColumn get securityCodeFingerprint => text()();
   BoolColumn get verified => boolean().withDefault(const Constant(false))();
+
+  /// v2: set when the peer is revoked. Rows are never deleted because
+  /// messages.imported_file_hash must survive (replay protection).
+  DateTimeColumn get revokedAt => dateTime().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -171,7 +196,7 @@ class Messages extends Table {
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-/// 9. Sanitized local audit log for every create/edit/delete action.
+/// 9. Sanitized local audit log for every create/edit/delete action (append-only).
 class AuditLogs extends Table {
   @override
   String get tableName => 'audit_log';
