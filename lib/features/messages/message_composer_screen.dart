@@ -1,270 +1,294 @@
-import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
-import '../../core/money/money.dart';
-import '../../features/dashboard/accounting_providers.dart';
-import '../../features/dashboard/loan_ext.dart';
+import '../../core/security/app_providers.dart';
+import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
+import '../../services/pdf/pdf_report_service.dart';
+import '../../services/share/message_composer_service.dart';
+import '../../widgets/glass_card/glass_card.dart';
+import '../dashboard/accounting_providers.dart';
 
-enum MessageTemplateType { politeBalance, dueReminder, paymentReceived, fullDetails }
+class MessageComposerScreen extends ConsumerStatefulWidget {
+  final LoanWithSummary loanWithSummary;
+  final MessageTemplateType initialTemplate;
 
-class MessageTemplateContext {
-  final String personName;
-  final String? personPhone;
-  final String? personEmail;
-  final DateTime date;
-  final String reason;
-  final Money amount;
-  final Money interest; // remaining interest
-  final Money balance;
-  final String myName;
-  final Money? totalInterest;
-  final Money? paid;
-  final Money? waiver;
-  final DateTime? dueDate;
-  final String? upiId;
-  final bool isGiven;
-
-  const MessageTemplateContext({
-    required this.personName,
-    this.personPhone,
-    this.personEmail,
-    required this.date,
-    required this.reason,
-    required this.amount,
-    required this.interest,
-    required this.balance,
-    required this.myName,
-    this.totalInterest,
-    this.paid,
-    this.waiver,
-    this.dueDate,
-    this.upiId,
-    this.isGiven = true,
+  const MessageComposerScreen({
+    super.key,
+    required this.loanWithSummary,
+    this.initialTemplate = MessageTemplateType.politeBalance,
   });
 
-  factory MessageTemplateContext.fromLoan(
-    LoanWithSummary i, {
-    required String myName,
-    String? upiId,
-  }) =>
-      MessageTemplateContext(
-        personName: i.partyName,
-        personPhone: i.person?.phone,
-        personEmail: i.person?.email,
-        date: i.loan.transactionDate,
-        reason: i.loan.reason ?? '',
-        amount: i.summary.originalPrincipal,
-        interest: i.summary.remainingInterest,
-        balance: i.summary.totalOutstanding,
-        myName: myName,
-        totalInterest: i.summary.totalInterestAccrued,
-        paid: i.summary.totalPaid,
-        waiver: i.summary.totalWaiver,
-        dueDate: i.loan.dueDate,
-        upiId: upiId,
-        isGiven: i.isGiven,
-      );
+  @override
+  ConsumerState<MessageComposerScreen> createState() =>
+      _MessageComposerScreenState();
 }
 
-/// Builds polite, editable Hindi/English ledger messages and launches the
-/// phone's native SMS, Email or WhatsApp app so the user always presses Send.
-/// Never requests SEND_SMS permission.
-class MessageComposerService {
-  static String _m(Money x) => '₹${x.formatInr().replaceFirst('₹', '').trim()}';
+class _MessageComposerScreenState extends ConsumerState<MessageComposerScreen> {
+  late MessageTemplateType _templateType = widget.initialTemplate;
+  final _subjectCtrl = TextEditingController();
+  final _bodyCtrl = TextEditingController();
+  final _upiCtrl = TextEditingController();
+  String _myName = '';
+  String? _langOverride;
+  bool _busy = false;
 
-  static String renderTemplate({
-    required MessageTemplateType type,
-    required MessageTemplateContext ctx,
-    required String languageCode,
-  }) {
-    final hi = languageCode == 'hi';
-    final df = DateFormat('dd/MM/yyyy');
-    final dateStr = df.format(ctx.date);
-    final amount = _m(ctx.amount);
-    final interest = _m(ctx.interest);
-    final balance = _m(ctx.balance);
-    final paid = _m(ctx.paid ?? Money(0));
-    final waiver = _m(ctx.waiver ?? Money(0));
-    final totalInt = _m(ctx.totalInterest ?? ctx.interest);
-    final reason = ctx.reason.trim().isEmpty
-        ? (hi ? 'लेन-देन' : 'ledger entry')
-        : ctx.reason.trim();
-    final sender = ctx.myName.trim().isEmpty ? 'SaakhBahi' : ctx.myName.trim();
-    final name = ctx.personName;
-    final due = ctx.dueDate == null ? null : df.format(ctx.dueDate!);
-    final upi = (ctx.upiId ?? '').trim();
+  String get _lang =>
+      _langOverride ?? ref.read(appPreferencesProvider).locale.languageCode;
+  bool get _hi => _lang == 'hi';
+  String _t(String hi, String en) => _hi ? hi : en;
 
-    if (type == MessageTemplateType.fullDetails) {
-      final lines = hi
-          ? [
-              '📒 हिसाब विवरण — SaakhBahi',
-              'नाम: $name',
-              'तारीख: $dateStr',
-              'कारण: $reason',
-              'मूल राशि: $amount',
-              'कुल ब्याज: $totalInt',
-              'भुगतान हुआ: $paid',
-              if ((ctx.waiver?.paise ?? 0) != 0) 'छूट: $waiver',
-              'कुल बकाया: $balance',
-              if (due != null) 'देय तिथि: $due',
-              if (upi.isNotEmpty && ctx.isGiven) 'UPI: $upi',
-              '— $sender',
-            ]
-          : [
-              '📒 Account Details — SaakhBahi',
-              'Name: $name',
-              'Date: $dateStr',
-              'Reason: $reason',
-              'Principal: $amount',
-              'Total interest: $totalInt',
-              'Paid so far: $paid',
-              if ((ctx.waiver?.paise ?? 0) != 0) 'Waiver: $waiver',
-              'Balance ${ctx.isGiven ? "due" : "payable"}: $balance',
-              if (due != null) 'Due date: $due',
-              if (upi.isNotEmpty && ctx.isGiven) 'UPI: $upi',
-              '— $sender',
-            ];
-      return lines.join('\n');
+  @override
+  void initState() {
+    super.initState();
+    _loadSenderAndRender();
+  }
+
+  Future<void> _loadSenderAndRender() async {
+    final db = await ref.read(appDatabaseProvider.future);
+    final profile = await db.getUserProfile();
+    if (!mounted) return;
+    _myName = profile?.fullName ?? '';
+    _applyTemplate();
+  }
+
+  void _applyTemplate() {
+    final ctx = MessageTemplateContext.fromLoan(
+      widget.loanWithSummary,
+      myName: _myName,
+      upiId: _upiCtrl.text,
+    );
+    setState(() {
+      _subjectCtrl.text =
+          MessageComposerService.defaultEmailSubject(ctx: ctx, languageCode: _lang);
+      _bodyCtrl.text = MessageComposerService.renderTemplate(
+          type: _templateType, ctx: ctx, languageCode: _lang);
+    });
+  }
+
+  @override
+  void dispose() {
+    _subjectCtrl.dispose();
+    _bodyCtrl.dispose();
+    _upiCtrl.dispose();
+    super.dispose();
+  }
+
+  void _snack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  Future<void> _open(Future<bool> Function() launch) async {
+    if (_bodyCtrl.text.trim().isEmpty) {
+      _snack(_t('संदेश खाली है', 'Message is empty'));
+      return;
     }
-
-    // Money Taken (user owes the other person): wording must flip.
-    if (!ctx.isGiven) {
-      final dueTxt = due == null ? '' : (hi ? ', देय तिथि $due' : ', due $due');
-      if (type == MessageTemplateType.paymentReceived) {
-        return hi
-            ? 'नमस्ते $name जी, $reason के लिए मैंने अब तक $paid का भुगतान किया है। शेष देय $balance। — $sender'
-            : 'Hello $name, I have paid $paid so far for $reason. Remaining payable: $balance. — $sender';
-      }
-      return hi
-          ? 'नमस्ते $name जी, $dateStr के $reason का हिसाब: कुल $amount, भुगतान $paid, शेष देय $balance$dueTxt। — $sender'
-          : 'Hello $name, account for $reason ($dateStr): total $amount, paid $paid, remaining payable $balance$dueTxt. — $sender';
+    if (!await launch()) {
+      _snack(_t('ऐप नहीं खुल सका', 'Could not open the app'));
     }
-
-    if (hi) {
-      return switch (type) {
-        MessageTemplateType.politeBalance =>
-          'नमस्ते $name जी, $dateStr को $reason के लिए $amount दर्ज हैं (ब्याज: $interest)। आज तक बाकी $balance। — $sender',
-        MessageTemplateType.dueReminder =>
-          'नमस्ते $name जी, विनम्र स्मरण: $dateStr के $reason ($amount) का कुल बकाया $balance है${due == null ? '' : ' (देय तिथि: $due)'}। सुविधा अनुसार भुगतान की पुष्टि करें। — $sender',
-        _ =>
-          'नमस्ते $name जी, आपके भुगतान के लिए धन्यवाद। $reason खाते में अब शेष बकाया $balance है। — $sender',
-      };
-    }
-    return switch (type) {
-      MessageTemplateType.politeBalance =>
-        'Hello $name, $amount is recorded on $dateStr for $reason (interest: $interest). Balance due as of today: $balance. — $sender',
-      MessageTemplateType.dueReminder =>
-        'Hello $name, a gentle reminder regarding $reason ($amount dated $dateStr). Current balance due is $balance${due == null ? '' : ' (due $due)'}. — $sender',
-      _ =>
-        'Hello $name, thank you for your payment. Your updated remaining balance for $reason is $balance. — $sender',
-    };
   }
 
-  static String defaultEmailSubject({
-    required MessageTemplateContext ctx,
-    required String languageCode,
-  }) {
-    final b = _m(ctx.balance);
-    return languageCode == 'hi'
-        ? 'हिसाब विवरण: ${ctx.personName} ($b)'
-        : 'Account Update: ${ctx.personName} ($b)';
+  Future<void> _shareText() => SharePlus.instance.share(
+        ShareParams(text: _bodyCtrl.text, subject: _subjectCtrl.text),
+      );
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: _bodyCtrl.text));
+    _snack(_t('कॉपी हो गया', 'Copied'));
   }
 
-  /// Plain-text summary of many entries, for the Share sheet.
-  static String statementShareText({
-    required String title,
-    required List<LoanWithSummary> items,
-    required String myName,
-    required String languageCode,
-    String? filterNote,
-    int maxLines = 40,
-  }) {
-    final hi = languageCode == 'hi';
-    final df = DateFormat('dd/MM/yy');
-    int rec = 0, give = 0, intr = 0, paid = 0, overdue = 0;
-    for (final i in items) {
-      final o = i.summary.totalOutstanding.paise;
-      i.isGiven ? rec += o : give += o;
-      intr += i.summary.totalInterestAccrued.paise;
-      paid += i.summary.totalPaid.paise;
-      if (i.isOverdue) overdue++;
-    }
-    final b = StringBuffer()
-      ..writeln('📒 SaakhBahi — $title')
-      ..writeln('${hi ? "तैयार करने वाला" : "Prepared by"}: ${myName.trim().isEmpty ? "SaakhBahi User" : myName.trim()} • ${df.format(DateTime.now())}');
-    if ((filterNote ?? '').isNotEmpty) b.writeln(filterNote);
-    b
-      ..writeln('')
-      ..writeln('${hi ? "कुल लेना" : "To receive"}: ${_m(Money(rec))}')
-      ..writeln('${hi ? "कुल देना" : "To give"}: ${_m(Money(give))}')
-      ..writeln('${hi ? "नेट" : "Net"}: ${_m(Money(rec - give))}')
-      ..writeln('${hi ? "ब्याज" : "Interest"}: ${_m(Money(intr))} • ${hi ? "भुगतान" : "Paid"}: ${_m(Money(paid))}')
-      ..writeln('${hi ? "एंट्री" : "Entries"}: ${items.length} • ${hi ? "लेट" : "Overdue"}: $overdue')
-      ..writeln('');
-    var n = 0;
-    for (final i in items) {
-      if (n++ >= maxLines) {
-        b.writeln(hi
-            ? '… और ${items.length - maxLines} एंट्री (पूरी सूची PDF में)'
-            : '… +${items.length - maxLines} more (see PDF)');
-        break;
-      }
-      final due = i.loan.dueDate == null ? '' : ' • ${df.format(i.loan.dueDate!)}';
-      final flag = i.isOverdue ? ' ⚠' : (i.isSettled ? ' ✔' : '');
-      b.writeln('$n. ${i.partyName} — ${i.isGiven ? (hi ? "दिया" : "Given") : (hi ? "लिया" : "Taken")} — ${_m(i.summary.totalOutstanding)}$due$flag');
-    }
-    return b.toString().trimRight();
-  }
-
-  /// Normalizes phone for WhatsApp (adds 91 for Indian 10-digit numbers).
-  static String normalizePhoneForWhatsApp(String rawPhone) {
-    var d = rawPhone.replaceAll(RegExp(r'[^0-9]'), '');
-    if (d.startsWith('00')) d = d.substring(2);
-    if (d.length == 10) return '91$d';
-    if (d.length == 11 && d.startsWith('0')) return '91${d.substring(1)}';
-    return d;
-  }
-
-  static Uri buildSmsUri({required String? phone, required String body}) {
-    final clean = (phone ?? '').replaceAll(RegExp(r'[^0-9+]'), '');
-    // Manual encoding: Uri(queryParameters) turns spaces into '+', which SMS apps show literally.
-    return Uri.parse('sms:$clean?body=${Uri.encodeComponent(body)}');
-  }
-
-  static Uri buildEmailUri({
-    required String? email,
-    required String subject,
-    required String body,
-  }) {
-    final query = 'subject=${Uri.encodeComponent(subject)}'
-        '&body=${Uri.encodeComponent(body)}';
-    return Uri.parse('mailto:${(email ?? '').trim()}?$query');
-  }
-
-  static Uri buildWhatsAppUri({required String? phone, required String body}) {
-    final n = phone == null ? '' : normalizePhoneForWhatsApp(phone);
-    final enc = Uri.encodeComponent(body);
-    return n.isEmpty
-        ? Uri.parse('whatsapp://send?text=$enc')
-        : Uri.parse('whatsapp://send?phone=$n&text=$enc');
-  }
-
-  static Future<bool> launchUriExternal(Uri uri) async {
+  Future<void> _sharePdf() async {
+    setState(() => _busy = true);
     try {
-      return await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {
-      return false;
+      final item = widget.loanWithSummary;
+      final bytes = await PdfReportService.generateLoanReceiptPdf(
+        item: item,
+        myName: _myName,
+        upiId: _upiCtrl.text,
+      );
+      final file = await PdfReportService.writeTempExportFile(
+        bytes: bytes,
+        fileName:
+            'saakhbahi_receipt_${item.loan.id}_${DateTime.now().millisecondsSinceEpoch}.pdf',
+      );
+      await SharePlus.instance.share(ShareParams(
+        files: [XFile(file.path)],
+        text: _bodyCtrl.text,
+        subject: _subjectCtrl.text,
+      ));
+    } catch (e) {
+      _snack('${_t("PDF नहीं बन सका", "PDF failed")}: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  /// WhatsApp app first, wa.me web link as fallback (e.g. WhatsApp Business only).
-  static Future<bool> launchWhatsApp({required String? phone, required String body}) async {
-    if (await launchUriExternal(buildWhatsAppUri(phone: phone, body: body))) {
-      return true;
-    }
-    final n = phone == null ? '' : normalizePhoneForWhatsApp(phone);
-    return launchUriExternal(
-      Uri.parse('https://wa.me/$n?text=${Uri.encodeComponent(body)}'),
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final prefs = ref.watch(appPreferencesProvider);
+    final person = widget.loanWithSummary.person;
+    final len = _bodyCtrl.text.length;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.sendMessageTitle)),
+      body: GradientScaffoldBackground(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            GlassCard(
+              lowRamMode: prefs.lowRamMode,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(value: 'hi', label: Text('हिंदी')),
+                      ButtonSegment(value: 'en', label: Text('English')),
+                    ],
+                    selected: {_lang == 'hi' ? 'hi' : 'en'},
+                    onSelectionChanged: (s) {
+                      _langOverride = s.first;
+                      _applyTemplate();
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<MessageTemplateType>(
+                    initialValue: _templateType,
+                    decoration: InputDecoration(labelText: l10n.templateLabel),
+                    items: [
+                      DropdownMenuItem(
+                          value: MessageTemplateType.politeBalance,
+                          child: Text(l10n.templatePoliteBalance)),
+                      DropdownMenuItem(
+                          value: MessageTemplateType.dueReminder,
+                          child: Text(l10n.templateDueReminder)),
+                      DropdownMenuItem(
+                          value: MessageTemplateType.paymentReceived,
+                          child: Text(l10n.templatePaymentThanks)),
+                      DropdownMenuItem(
+                          value: MessageTemplateType.fullDetails,
+                          child: Text(_t('पूरा विवरण', 'Full details'))),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) {
+                        _templateType = v;
+                        _applyTemplate();
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _upiCtrl,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _applyTemplate(),
+                    decoration: InputDecoration(
+                      labelText: _t('आपकी UPI ID (वैकल्पिक)', 'Your UPI ID (optional)'),
+                      helperText: _t('दर्ज करके Done दबाएँ — संदेश/PDF में जुड़ जाएगी',
+                          'Press Done to add it to message & PDF'),
+                      prefixIcon: const Icon(Icons.qr_code_2),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _subjectCtrl,
+                    decoration: InputDecoration(
+                      labelText: l10n.emailSubjectLabel,
+                      prefixIcon: const Icon(Icons.subject_outlined),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _bodyCtrl,
+                    minLines: 5,
+                    maxLines: 12,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(
+                      labelText: l10n.messageBodyLabel,
+                      counterText: '$len',
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(l10n.manualSendHint,
+                      style: Theme.of(context).textTheme.bodySmall),
+                  const SizedBox(height: 16),
+                  Row(children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () => _open(() async =>
+                            MessageComposerService.launchUriExternal(
+                                MessageComposerService.buildSmsUri(
+                                    phone: person?.phone, body: _bodyCtrl.text))),
+                        icon: const Icon(Icons.sms_outlined),
+                        label: const Text('SMS'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: SaakhColors.receiveGreen,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () => _open(() =>
+                            MessageComposerService.launchWhatsApp(
+                                phone: person?.phone, body: _bodyCtrl.text)),
+                        icon: const Icon(Icons.chat_outlined),
+                        label: const Text('WhatsApp'),
+                      ),
+                    ),
+                  ]),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () => _open(() =>
+                        MessageComposerService.launchUriExternal(
+                            MessageComposerService.buildEmailUri(
+                                email: person?.email,
+                                subject: _subjectCtrl.text,
+                                body: _bodyCtrl.text))),
+                    icon: const Icon(Icons.email_outlined),
+                    label: Text(l10n.openEmailAppBtn),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _shareText,
+                        icon: const Icon(Icons.share_outlined),
+                        label: Text(_t('शेयर', 'Share')),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _copy,
+                        icon: const Icon(Icons.copy_outlined),
+                        label: Text(_t('कॉपी', 'Copy')),
+                      ),
+                    ),
+                  ]),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: _busy ? null : _sharePdf,
+                    icon: _busy
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.picture_as_pdf_outlined),
+                    label: Text(_t('PDF रसीद + संदेश शेयर करें',
+                        'Share PDF receipt + message')),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
