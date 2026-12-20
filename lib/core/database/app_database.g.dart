@@ -2002,6 +2002,17 @@ class $LoansTable extends Loans with TableInfo<$LoansTable, Loan> {
     requiredDuringInsert: false,
     defaultValue: const Constant('pending'),
   );
+  static const VerificationMeta _closedAtMeta = const VerificationMeta(
+    'closedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> closedAt = GeneratedColumn<DateTime>(
+    'closed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _isDeletedMeta = const VerificationMeta(
     'isDeleted',
   );
@@ -2069,6 +2080,7 @@ class $LoansTable extends Loans with TableInfo<$LoansTable, Loan> {
     collateralDesc,
     witnessName,
     status,
+    closedAt,
     isDeleted,
     deletedAt,
     createdAt,
@@ -2208,6 +2220,12 @@ class $LoansTable extends Loans with TableInfo<$LoansTable, Loan> {
         status.isAcceptableOrUnknown(data['status']!, _statusMeta),
       );
     }
+    if (data.containsKey('closed_at')) {
+      context.handle(
+        _closedAtMeta,
+        closedAt.isAcceptableOrUnknown(data['closed_at']!, _closedAtMeta),
+      );
+    }
     if (data.containsKey('is_deleted')) {
       context.handle(
         _isDeletedMeta,
@@ -2301,6 +2319,10 @@ class $LoansTable extends Loans with TableInfo<$LoansTable, Loan> {
         DriftSqlType.string,
         data['${effectivePrefix}status'],
       )!,
+      closedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}closed_at'],
+      ),
       isDeleted: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_deleted'],
@@ -2357,7 +2379,12 @@ class Loan extends DataClass implements Insertable<Loan> {
   final String? witnessName;
 
   /// 'pending', 'partially_paid', 'overdue', 'paid'
+  /// (derived value — maintained by AppDatabase.recomputeLoanStatus /
+  /// refreshAllLoanStatuses, never edit by hand)
   final String status;
+
+  /// v2: date the loan became fully settled. Null while the loan is open.
+  final DateTime? closedAt;
   final bool isDeleted;
   final DateTime? deletedAt;
   final DateTime createdAt;
@@ -2378,6 +2405,7 @@ class Loan extends DataClass implements Insertable<Loan> {
     this.collateralDesc,
     this.witnessName,
     required this.status,
+    this.closedAt,
     required this.isDeleted,
     this.deletedAt,
     required this.createdAt,
@@ -2409,6 +2437,9 @@ class Loan extends DataClass implements Insertable<Loan> {
       map['witness_name'] = Variable<String>(witnessName);
     }
     map['status'] = Variable<String>(status);
+    if (!nullToAbsent || closedAt != null) {
+      map['closed_at'] = Variable<DateTime>(closedAt);
+    }
     map['is_deleted'] = Variable<bool>(isDeleted);
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
@@ -2443,6 +2474,9 @@ class Loan extends DataClass implements Insertable<Loan> {
           ? const Value.absent()
           : Value(witnessName),
       status: Value(status),
+      closedAt: closedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(closedAt),
       isDeleted: Value(isDeleted),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
@@ -2473,6 +2507,7 @@ class Loan extends DataClass implements Insertable<Loan> {
       collateralDesc: serializer.fromJson<String?>(json['collateralDesc']),
       witnessName: serializer.fromJson<String?>(json['witnessName']),
       status: serializer.fromJson<String>(json['status']),
+      closedAt: serializer.fromJson<DateTime?>(json['closedAt']),
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -2498,6 +2533,7 @@ class Loan extends DataClass implements Insertable<Loan> {
       'collateralDesc': serializer.toJson<String?>(collateralDesc),
       'witnessName': serializer.toJson<String?>(witnessName),
       'status': serializer.toJson<String>(status),
+      'closedAt': serializer.toJson<DateTime?>(closedAt),
       'isDeleted': serializer.toJson<bool>(isDeleted),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -2521,6 +2557,7 @@ class Loan extends DataClass implements Insertable<Loan> {
     Value<String?> collateralDesc = const Value.absent(),
     Value<String?> witnessName = const Value.absent(),
     String? status,
+    Value<DateTime?> closedAt = const Value.absent(),
     bool? isDeleted,
     Value<DateTime?> deletedAt = const Value.absent(),
     DateTime? createdAt,
@@ -2543,6 +2580,7 @@ class Loan extends DataClass implements Insertable<Loan> {
         : this.collateralDesc,
     witnessName: witnessName.present ? witnessName.value : this.witnessName,
     status: status ?? this.status,
+    closedAt: closedAt.present ? closedAt.value : this.closedAt,
     isDeleted: isDeleted ?? this.isDeleted,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     createdAt: createdAt ?? this.createdAt,
@@ -2583,6 +2621,7 @@ class Loan extends DataClass implements Insertable<Loan> {
           ? data.witnessName.value
           : this.witnessName,
       status: data.status.present ? data.status.value : this.status,
+      closedAt: data.closedAt.present ? data.closedAt.value : this.closedAt,
       isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -2608,6 +2647,7 @@ class Loan extends DataClass implements Insertable<Loan> {
           ..write('collateralDesc: $collateralDesc, ')
           ..write('witnessName: $witnessName, ')
           ..write('status: $status, ')
+          ..write('closedAt: $closedAt, ')
           ..write('isDeleted: $isDeleted, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('createdAt: $createdAt, ')
@@ -2633,6 +2673,7 @@ class Loan extends DataClass implements Insertable<Loan> {
     collateralDesc,
     witnessName,
     status,
+    closedAt,
     isDeleted,
     deletedAt,
     createdAt,
@@ -2657,6 +2698,7 @@ class Loan extends DataClass implements Insertable<Loan> {
           other.collateralDesc == this.collateralDesc &&
           other.witnessName == this.witnessName &&
           other.status == this.status &&
+          other.closedAt == this.closedAt &&
           other.isDeleted == this.isDeleted &&
           other.deletedAt == this.deletedAt &&
           other.createdAt == this.createdAt &&
@@ -2679,6 +2721,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
   final Value<String?> collateralDesc;
   final Value<String?> witnessName;
   final Value<String> status;
+  final Value<DateTime?> closedAt;
   final Value<bool> isDeleted;
   final Value<DateTime?> deletedAt;
   final Value<DateTime> createdAt;
@@ -2699,6 +2742,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
     this.collateralDesc = const Value.absent(),
     this.witnessName = const Value.absent(),
     this.status = const Value.absent(),
+    this.closedAt = const Value.absent(),
     this.isDeleted = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -2720,6 +2764,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
     this.collateralDesc = const Value.absent(),
     this.witnessName = const Value.absent(),
     this.status = const Value.absent(),
+    this.closedAt = const Value.absent(),
     this.isDeleted = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -2744,6 +2789,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
     Expression<String>? collateralDesc,
     Expression<String>? witnessName,
     Expression<String>? status,
+    Expression<DateTime>? closedAt,
     Expression<bool>? isDeleted,
     Expression<DateTime>? deletedAt,
     Expression<DateTime>? createdAt,
@@ -2765,6 +2811,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
       if (collateralDesc != null) 'collateral_desc': collateralDesc,
       if (witnessName != null) 'witness_name': witnessName,
       if (status != null) 'status': status,
+      if (closedAt != null) 'closed_at': closedAt,
       if (isDeleted != null) 'is_deleted': isDeleted,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (createdAt != null) 'created_at': createdAt,
@@ -2788,6 +2835,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
     Value<String?>? collateralDesc,
     Value<String?>? witnessName,
     Value<String>? status,
+    Value<DateTime?>? closedAt,
     Value<bool>? isDeleted,
     Value<DateTime?>? deletedAt,
     Value<DateTime>? createdAt,
@@ -2809,6 +2857,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
       collateralDesc: collateralDesc ?? this.collateralDesc,
       witnessName: witnessName ?? this.witnessName,
       status: status ?? this.status,
+      closedAt: closedAt ?? this.closedAt,
       isDeleted: isDeleted ?? this.isDeleted,
       deletedAt: deletedAt ?? this.deletedAt,
       createdAt: createdAt ?? this.createdAt,
@@ -2864,6 +2913,9 @@ class LoansCompanion extends UpdateCompanion<Loan> {
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
+    if (closedAt.present) {
+      map['closed_at'] = Variable<DateTime>(closedAt.value);
+    }
     if (isDeleted.present) {
       map['is_deleted'] = Variable<bool>(isDeleted.value);
     }
@@ -2897,6 +2949,7 @@ class LoansCompanion extends UpdateCompanion<Loan> {
           ..write('collateralDesc: $collateralDesc, ')
           ..write('witnessName: $witnessName, ')
           ..write('status: $status, ')
+          ..write('closedAt: $closedAt, ')
           ..write('isDeleted: $isDeleted, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('createdAt: $createdAt, ')
@@ -4944,6 +4997,17 @@ class $PeersTable extends Peers with TableInfo<$PeersTable, Peer> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _revokedAtMeta = const VerificationMeta(
+    'revokedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> revokedAt = GeneratedColumn<DateTime>(
+    'revoked_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -4964,6 +5028,7 @@ class $PeersTable extends Peers with TableInfo<$PeersTable, Peer> {
     publicKeyX25519,
     securityCodeFingerprint,
     verified,
+    revokedAt,
     createdAt,
   ];
   @override
@@ -5031,6 +5096,12 @@ class $PeersTable extends Peers with TableInfo<$PeersTable, Peer> {
         verified.isAcceptableOrUnknown(data['verified']!, _verifiedMeta),
       );
     }
+    if (data.containsKey('revoked_at')) {
+      context.handle(
+        _revokedAtMeta,
+        revokedAt.isAcceptableOrUnknown(data['revoked_at']!, _revokedAtMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -5070,6 +5141,10 @@ class $PeersTable extends Peers with TableInfo<$PeersTable, Peer> {
         DriftSqlType.bool,
         data['${effectivePrefix}verified'],
       )!,
+      revokedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}revoked_at'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -5090,6 +5165,10 @@ class Peer extends DataClass implements Insertable<Peer> {
   final String publicKeyX25519;
   final String securityCodeFingerprint;
   final bool verified;
+
+  /// v2: set when the peer is revoked. Rows are never deleted because
+  /// messages.imported_file_hash must survive (replay protection).
+  final DateTime? revokedAt;
   final DateTime createdAt;
   const Peer({
     required this.id,
@@ -5098,6 +5177,7 @@ class Peer extends DataClass implements Insertable<Peer> {
     required this.publicKeyX25519,
     required this.securityCodeFingerprint,
     required this.verified,
+    this.revokedAt,
     required this.createdAt,
   });
   @override
@@ -5111,6 +5191,9 @@ class Peer extends DataClass implements Insertable<Peer> {
       securityCodeFingerprint,
     );
     map['verified'] = Variable<bool>(verified);
+    if (!nullToAbsent || revokedAt != null) {
+      map['revoked_at'] = Variable<DateTime>(revokedAt);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
   }
@@ -5123,6 +5206,9 @@ class Peer extends DataClass implements Insertable<Peer> {
       publicKeyX25519: Value(publicKeyX25519),
       securityCodeFingerprint: Value(securityCodeFingerprint),
       verified: Value(verified),
+      revokedAt: revokedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(revokedAt),
       createdAt: Value(createdAt),
     );
   }
@@ -5141,6 +5227,7 @@ class Peer extends DataClass implements Insertable<Peer> {
         json['securityCodeFingerprint'],
       ),
       verified: serializer.fromJson<bool>(json['verified']),
+      revokedAt: serializer.fromJson<DateTime?>(json['revokedAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -5156,6 +5243,7 @@ class Peer extends DataClass implements Insertable<Peer> {
         securityCodeFingerprint,
       ),
       'verified': serializer.toJson<bool>(verified),
+      'revokedAt': serializer.toJson<DateTime?>(revokedAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -5167,6 +5255,7 @@ class Peer extends DataClass implements Insertable<Peer> {
     String? publicKeyX25519,
     String? securityCodeFingerprint,
     bool? verified,
+    Value<DateTime?> revokedAt = const Value.absent(),
     DateTime? createdAt,
   }) => Peer(
     id: id ?? this.id,
@@ -5176,6 +5265,7 @@ class Peer extends DataClass implements Insertable<Peer> {
     securityCodeFingerprint:
         securityCodeFingerprint ?? this.securityCodeFingerprint,
     verified: verified ?? this.verified,
+    revokedAt: revokedAt.present ? revokedAt.value : this.revokedAt,
     createdAt: createdAt ?? this.createdAt,
   );
   Peer copyWithCompanion(PeersCompanion data) {
@@ -5194,6 +5284,7 @@ class Peer extends DataClass implements Insertable<Peer> {
           ? data.securityCodeFingerprint.value
           : this.securityCodeFingerprint,
       verified: data.verified.present ? data.verified.value : this.verified,
+      revokedAt: data.revokedAt.present ? data.revokedAt.value : this.revokedAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -5207,6 +5298,7 @@ class Peer extends DataClass implements Insertable<Peer> {
           ..write('publicKeyX25519: $publicKeyX25519, ')
           ..write('securityCodeFingerprint: $securityCodeFingerprint, ')
           ..write('verified: $verified, ')
+          ..write('revokedAt: $revokedAt, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -5220,6 +5312,7 @@ class Peer extends DataClass implements Insertable<Peer> {
     publicKeyX25519,
     securityCodeFingerprint,
     verified,
+    revokedAt,
     createdAt,
   );
   @override
@@ -5232,6 +5325,7 @@ class Peer extends DataClass implements Insertable<Peer> {
           other.publicKeyX25519 == this.publicKeyX25519 &&
           other.securityCodeFingerprint == this.securityCodeFingerprint &&
           other.verified == this.verified &&
+          other.revokedAt == this.revokedAt &&
           other.createdAt == this.createdAt);
 }
 
@@ -5242,6 +5336,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
   final Value<String> publicKeyX25519;
   final Value<String> securityCodeFingerprint;
   final Value<bool> verified;
+  final Value<DateTime?> revokedAt;
   final Value<DateTime> createdAt;
   const PeersCompanion({
     this.id = const Value.absent(),
@@ -5250,6 +5345,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
     this.publicKeyX25519 = const Value.absent(),
     this.securityCodeFingerprint = const Value.absent(),
     this.verified = const Value.absent(),
+    this.revokedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
   });
   PeersCompanion.insert({
@@ -5259,6 +5355,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
     required String publicKeyX25519,
     required String securityCodeFingerprint,
     this.verified = const Value.absent(),
+    this.revokedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
   }) : displayName = Value(displayName),
        publicKeyEd25519 = Value(publicKeyEd25519),
@@ -5271,6 +5368,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
     Expression<String>? publicKeyX25519,
     Expression<String>? securityCodeFingerprint,
     Expression<bool>? verified,
+    Expression<DateTime>? revokedAt,
     Expression<DateTime>? createdAt,
   }) {
     return RawValuesInsertable({
@@ -5281,6 +5379,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
       if (securityCodeFingerprint != null)
         'security_code_fingerprint': securityCodeFingerprint,
       if (verified != null) 'verified': verified,
+      if (revokedAt != null) 'revoked_at': revokedAt,
       if (createdAt != null) 'created_at': createdAt,
     });
   }
@@ -5292,6 +5391,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
     Value<String>? publicKeyX25519,
     Value<String>? securityCodeFingerprint,
     Value<bool>? verified,
+    Value<DateTime?>? revokedAt,
     Value<DateTime>? createdAt,
   }) {
     return PeersCompanion(
@@ -5302,6 +5402,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
       securityCodeFingerprint:
           securityCodeFingerprint ?? this.securityCodeFingerprint,
       verified: verified ?? this.verified,
+      revokedAt: revokedAt ?? this.revokedAt,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -5329,6 +5430,9 @@ class PeersCompanion extends UpdateCompanion<Peer> {
     if (verified.present) {
       map['verified'] = Variable<bool>(verified.value);
     }
+    if (revokedAt.present) {
+      map['revoked_at'] = Variable<DateTime>(revokedAt.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -5344,6 +5448,7 @@ class PeersCompanion extends UpdateCompanion<Peer> {
           ..write('publicKeyX25519: $publicKeyX25519, ')
           ..write('securityCodeFingerprint: $securityCodeFingerprint, ')
           ..write('verified: $verified, ')
+          ..write('revokedAt: $revokedAt, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -7175,6 +7280,7 @@ typedef $$LoansTableCreateCompanionBuilder =
       Value<String?> collateralDesc,
       Value<String?> witnessName,
       Value<String> status,
+      Value<DateTime?> closedAt,
       Value<bool> isDeleted,
       Value<DateTime?> deletedAt,
       Value<DateTime> createdAt,
@@ -7197,6 +7303,7 @@ typedef $$LoansTableUpdateCompanionBuilder =
       Value<String?> collateralDesc,
       Value<String?> witnessName,
       Value<String> status,
+      Value<DateTime?> closedAt,
       Value<bool> isDeleted,
       Value<DateTime?> deletedAt,
       Value<DateTime> createdAt,
@@ -7337,6 +7444,11 @@ class $$LoansTableFilterComposer extends Composer<_$AppDatabase, $LoansTable> {
 
   ColumnFilters<String> get status => $composableBuilder(
     column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get closedAt => $composableBuilder(
+    column: $table.closedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7513,6 +7625,11 @@ class $$LoansTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get closedAt => $composableBuilder(
+    column: $table.closedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isDeleted => $composableBuilder(
     column: $table.isDeleted,
     builder: (column) => ColumnOrderings(column),
@@ -7625,6 +7742,9 @@ class $$LoansTableAnnotationComposer
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get closedAt =>
+      $composableBuilder(column: $table.closedAt, builder: (column) => column);
 
   GeneratedColumn<bool> get isDeleted =>
       $composableBuilder(column: $table.isDeleted, builder: (column) => column);
@@ -7759,6 +7879,7 @@ class $$LoansTableTableManager
                 Value<String?> collateralDesc = const Value.absent(),
                 Value<String?> witnessName = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<DateTime?> closedAt = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -7779,6 +7900,7 @@ class $$LoansTableTableManager
                 collateralDesc: collateralDesc,
                 witnessName: witnessName,
                 status: status,
+                closedAt: closedAt,
                 isDeleted: isDeleted,
                 deletedAt: deletedAt,
                 createdAt: createdAt,
@@ -7801,6 +7923,7 @@ class $$LoansTableTableManager
                 Value<String?> collateralDesc = const Value.absent(),
                 Value<String?> witnessName = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<DateTime?> closedAt = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -7821,6 +7944,7 @@ class $$LoansTableTableManager
                 collateralDesc: collateralDesc,
                 witnessName: witnessName,
                 status: status,
+                closedAt: closedAt,
                 isDeleted: isDeleted,
                 deletedAt: deletedAt,
                 createdAt: createdAt,
@@ -9134,6 +9258,7 @@ typedef $$PeersTableCreateCompanionBuilder =
       required String publicKeyX25519,
       required String securityCodeFingerprint,
       Value<bool> verified,
+      Value<DateTime?> revokedAt,
       Value<DateTime> createdAt,
     });
 typedef $$PeersTableUpdateCompanionBuilder =
@@ -9144,6 +9269,7 @@ typedef $$PeersTableUpdateCompanionBuilder =
       Value<String> publicKeyX25519,
       Value<String> securityCodeFingerprint,
       Value<bool> verified,
+      Value<DateTime?> revokedAt,
       Value<DateTime> createdAt,
     });
 
@@ -9206,6 +9332,11 @@ class $$PeersTableFilterComposer extends Composer<_$AppDatabase, $PeersTable> {
 
   ColumnFilters<bool> get verified => $composableBuilder(
     column: $table.verified,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get revokedAt => $composableBuilder(
+    column: $table.revokedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9279,6 +9410,11 @@ class $$PeersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get revokedAt => $composableBuilder(
+    column: $table.revokedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -9319,6 +9455,9 @@ class $$PeersTableAnnotationComposer
 
   GeneratedColumn<bool> get verified =>
       $composableBuilder(column: $table.verified, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get revokedAt =>
+      $composableBuilder(column: $table.revokedAt, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -9383,6 +9522,7 @@ class $$PeersTableTableManager
                 Value<String> publicKeyX25519 = const Value.absent(),
                 Value<String> securityCodeFingerprint = const Value.absent(),
                 Value<bool> verified = const Value.absent(),
+                Value<DateTime?> revokedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => PeersCompanion(
                 id: id,
@@ -9391,6 +9531,7 @@ class $$PeersTableTableManager
                 publicKeyX25519: publicKeyX25519,
                 securityCodeFingerprint: securityCodeFingerprint,
                 verified: verified,
+                revokedAt: revokedAt,
                 createdAt: createdAt,
               ),
           createCompanionCallback:
@@ -9401,6 +9542,7 @@ class $$PeersTableTableManager
                 required String publicKeyX25519,
                 required String securityCodeFingerprint,
                 Value<bool> verified = const Value.absent(),
+                Value<DateTime?> revokedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => PeersCompanion.insert(
                 id: id,
@@ -9409,6 +9551,7 @@ class $$PeersTableTableManager
                 publicKeyX25519: publicKeyX25519,
                 securityCodeFingerprint: securityCodeFingerprint,
                 verified: verified,
+                revokedAt: revokedAt,
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0

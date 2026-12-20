@@ -12,20 +12,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'SaakhBahi';
 
   @override
-  String get appTagline => 'Private Offline Ledger & Interest Tracker';
+  String get appTagline => 'Private, Secure & Offline Ledger';
 
   @override
   String get onboardingWelcomeTitle => 'Welcome to SaakhBahi';
 
   @override
   String get onboardingWelcomeSubtitle =>
-      'Keep private, encrypted records of money lent, borrowed, interest, and repayments — 100% offline on your device.';
+      'Keep a private, encrypted record of money you lend or borrow, interest, and repayments — 100% offline on your phone.';
 
   @override
   String get chooseLanguage => 'Choose Language';
 
   @override
-  String get hindiLabel => 'हिन्दी (Hindi)';
+  String get hindiLabel => 'हिंदी (Hindi)';
 
   @override
   String get englishLabel => 'English';
@@ -47,7 +47,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileStepSubtitle =>
-      'Used to personalize receipts and polite reminder templates. You can skip and edit anytime in Settings.';
+      'Used to fill in your name on receipts and reminder messages. You can skip this and change it anytime in Settings.';
 
   @override
   String get fullNameLabel => 'Full Name';
@@ -72,10 +72,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get securityStepSubtitle =>
-      'Protect your private ledger with a PIN, biometrics, and automatic lock.';
+      'Protect your private ledger with a PIN, fingerprint / face unlock, and auto-lock.';
 
   @override
-  String get enterPinLabel => 'Create 4 to 6 digit PIN';
+  String get enterPinLabel => 'Create a 4 to 6 digit PIN';
 
   @override
   String get confirmPinLabel => 'Confirm PIN';
@@ -87,14 +87,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinMismatchError => 'PINs do not match.';
 
   @override
-  String get enableBiometricLabel => 'Enable Fingerprint / Biometric Unlock';
+  String get enableBiometricLabel => 'Turn on fingerprint / face unlock';
 
   @override
   String get biometricUnavailable =>
-      'Biometric hardware not enrolled on this device';
+      'No fingerprint or face unlock is set up on this phone';
 
   @override
-  String get autoLockLabel => 'Auto-Lock Timer';
+  String get autoLockLabel => 'Lock the app automatically after';
 
   @override
   String get autoLockImmediate => 'Immediately';
@@ -109,14 +109,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoLock5m => 'After 5 minutes';
 
   @override
-  String get blockScreenshotsLabel => 'Block Screenshots & Screen Recording';
+  String get blockScreenshotsLabel => 'Block screenshots & screen recording';
 
   @override
   String get backupPasswordStepTitle => 'Backup Password';
 
   @override
   String get backupPasswordStepSubtitle =>
-      'Used to encrypt your offline backups with Argon2id + AES-256-GCM.';
+      'Your backups stay offline and are locked with strong encryption (Argon2id + AES-256-GCM).';
 
   @override
   String get backupPasswordLabel => 'Backup Password (min. 8 characters)';
@@ -133,28 +133,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupPasswordWarning =>
-      'Important: SaakhBahi is 100% offline and cannot recover forgotten passwords. If you forget your backup password, your encrypted backup files can NEVER be opened.';
+      'Important: SaakhBahi works 100% offline, so it cannot reset or recover your password. If you forget your backup password, your encrypted backups can NEVER be opened. Write it down and keep it somewhere safe.';
 
   @override
   String get backupPasswordAck =>
-      'I understand that forgetting this password makes backups unrecoverable.';
+      'I understand that if I forget this password, my backups can never be opened.';
 
   @override
   String get lockScreenTitle => 'SaakhBahi Locked';
 
   @override
-  String get lockScreenSubtitle =>
-      'Enter your PIN to unlock your encrypted ledger';
+  String get lockScreenSubtitle => 'Enter your PIN to open your secure ledger';
 
   @override
-  String get unlockWithBiometric => 'Unlock with Biometrics';
+  String get unlockWithBiometric => 'Unlock with fingerprint / face';
 
   @override
   String get wrongPinError => 'Incorrect PIN. Please try again.';
 
   @override
   String tooManyAttemptsError(int seconds) {
-    return 'Too many failed attempts. Try again in ${seconds}s.';
+    return 'Too many wrong attempts. Please try again in $seconds seconds.';
   }
 
   @override
@@ -179,11 +178,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyToGive => 'To Give';
 
   @override
-  String get encryptedOfflineBadge => '100% Offline • AES-256 Encrypted';
+  String get encryptedOfflineBadge =>
+      '100% Offline • Protected with AES-256 encryption';
 
   @override
   String get legalDisclaimer =>
-      'This app is strictly for personal record-keeping and accounting. It does not provide legal advice and does not guarantee that records will be accepted as binding legal proof.';
+      'This app is only for keeping your personal records and accounts. It does not give legal advice, and there is no guarantee that its records will be accepted as proof in court.';
 
   @override
   String get settingsTitle => 'Settings';
@@ -201,18 +201,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeLight => 'Light Mode';
 
   @override
-  String get settingsLowRam => 'Reduce Blur (Low-RAM Mode)';
+  String get settingsLowRam => 'Low-RAM Mode (reduce blur)';
 
   @override
   String get settingsLowRamSubtitle =>
-      'Improves smoothness on budget Android devices';
+      'Makes the app run smoother on budget Android phones.';
 
   @override
   String get settingsLockNow => 'Lock App Now';
 
   @override
   String get phase1ReadyBanner =>
-      'Phase 1 Foundation Active: Encrypted Database, Keystore, Onboarding & App Lock are live. Accounting & Ledger modules unlock in Phase 2.';
+      'The core features are ready: encrypted database, secure key storage (Keystore), setup and app lock are active. Ledger and interest features will be added in the next phase.';
 
   @override
   String get peopleTitle => 'People';
@@ -228,14 +228,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyPeopleTitle =>
-      'No people added yet. Tap Add Person to create your first account.';
+      'No people added yet. Tap “Add Person” to create your first account.';
 
   @override
-  String get detailedProfileTitle => 'Detailed Profile (Puri Kundli)';
+  String get detailedProfileTitle => 'Detailed Profile';
 
   @override
   String get detailedProfileSubtitle =>
-      'Optional private details — never shared in .sbahi exports';
+      'Optional. These private details are never shared with other users or included in .sbahi files.';
 
   @override
   String get fatherSpouseLabel => 'Father / Spouse Name';
@@ -247,29 +247,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guarantorNameLabel => 'Guarantor Name';
 
   @override
-  String get guarantorPhoneLabel => 'Guarantor Mobile';
+  String get guarantorPhoneLabel => 'Guarantor Mobile Number';
 
   @override
   String get witnessNameLabel => 'Witness Name';
 
   @override
-  String get witnessPhoneLabel => 'Witness Mobile';
+  String get witnessPhoneLabel => 'Witness Mobile Number';
 
   @override
-  String get additionalReferenceLabel => 'Additional Reference / ID Note';
+  String get additionalReferenceLabel => 'Additional ID / Reference Note';
 
   @override
   String get privateNotesLabel => 'Private Notes';
 
   @override
   String get idConsentLabel =>
-      'ID / sensitive details added with this person\'s explicit consent';
+      'ID or sensitive details are added with this person’s consent';
 
   @override
   String get requiredFieldError => 'This field is required.';
 
   @override
-  String get invalidAmountError => 'Enter a valid positive amount.';
+  String get invalidAmountError => 'Enter a valid amount greater than zero.';
 
   @override
   String get saveBtn => 'Save';
@@ -278,7 +278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newEntryBtn => 'New Entry';
 
   @override
-  String get entryDetailTitle => 'Entry Detail';
+  String get entryDetailTitle => 'Entry Details';
 
   @override
   String get moneyGivenLabel => 'Money Given';
@@ -302,22 +302,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dueDateLabel => 'Due Date';
 
   @override
-  String get interestModeLabel => 'Interest Calculation';
+  String get interestModeLabel => 'Interest Method';
 
   @override
   String get interestNone => 'No Interest';
 
   @override
-  String get interestPer100Month => '₹ per ₹100 / month (Saikda)';
+  String get interestPer100Month => 'Saikda (₹ per ₹100 every month)';
 
   @override
-  String get interestAnnualPercent => 'Annual Percentage (% p.a.)';
+  String get interestAnnualPercent => 'Yearly rate (% per year)';
 
   @override
-  String get ratePer100Hint => '₹ per ₹100 per month (e.g. 2)';
+  String get ratePer100Hint => 'Interest per ₹100 per month (e.g. 2)';
 
   @override
-  String get rateAnnualHint => 'Annual rate % (e.g. 12)';
+  String get rateAnnualHint => 'Yearly rate in % (e.g. 12)';
 
   @override
   String get interestTypeLabel => 'Interest Type';
@@ -326,10 +326,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interestSimple => 'Simple Interest';
 
   @override
-  String get interestCompound => 'Compound Interest';
+  String get interestCompound => 'Compound Interest (interest on interest)';
 
   @override
-  String get timeCalcLabel => 'Time Basis';
+  String get timeCalcLabel => 'Count Time By';
 
   @override
   String get timeFullMonths => 'Full Months';
@@ -339,10 +339,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get estimatedInterestLabel =>
-      'Estimated Interest (to due date / 1 mo)';
+      'Estimated Interest (till due date, or 1 month if no due date)';
 
   @override
-  String get paymentModeLabel => 'Payment Mode';
+  String get paymentModeLabel => 'Payment Method';
 
   @override
   String get modeCash => 'Cash';
@@ -354,7 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collateralLabel => 'Collateral / Pledged Item (Optional)';
 
   @override
-  String get entrySavedMsg => 'Entry saved to encrypted ledger.';
+  String get entrySavedMsg => 'Entry saved to your encrypted ledger.';
 
   @override
   String get transactionsHistoryTitle => 'Transaction History';
@@ -372,13 +372,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusPending => 'Pending';
 
   @override
-  String get statusPartiallyPaid => 'Partially Paid';
+  String get statusPartiallyPaid => 'Partly Paid';
 
   @override
   String get statusOverdue => 'Overdue';
 
   @override
-  String get statusPaid => 'Paid';
+  String get statusPaid => 'Fully Paid';
 
   @override
   String get addPaymentBtn => 'Add Payment';
@@ -396,7 +396,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remainingInterestLabel => 'Remaining Interest';
 
   @override
-  String get totalPaidLabel => 'Total Paid';
+  String get totalPaidLabel => 'Total Paid So Far';
 
   @override
   String get totalOutstandingLabel => 'Total Outstanding';
@@ -420,20 +420,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyPaymentsTitle => 'No payments recorded yet.';
 
   @override
-  String get thisMonthInterestLabel => 'This Month Interest';
+  String get thisMonthInterestLabel => 'Interest This Month';
 
   @override
   String get recentTransactionsTitle => 'Recent Transactions';
 
   @override
-  String get emptyDueDatesTitle => 'No upcoming or overdue due dates.';
+  String get emptyDueDatesTitle => 'No upcoming or overdue dates.';
 
   @override
   String get recycleBinTitle => 'Recycle Bin (30 Days)';
 
   @override
   String get recycleBinSubtitle =>
-      'Deleted accounts and entries stay here safely for 30 days before permanent removal.';
+      'Deleted accounts and entries are kept here safely for 30 days, then removed permanently.';
 
   @override
   String get recycleBinEmpty => 'Recycle Bin is empty.';
@@ -448,7 +448,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachPhoto => 'Photo';
 
   @override
-  String get attachVideo => 'Video (max 25MB)';
+  String get attachVideo => 'Video (max 25 MB)';
 
   @override
   String get attachDocument => 'Document';
@@ -457,21 +457,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachAudio => 'Audio Note';
 
   @override
-  String get stopRecording => 'Stop Rec';
+  String get stopRecording => 'Stop Recording';
 
   @override
   String get attachSignature => 'Signature';
 
   @override
   String get emptyAttachmentsHint =>
-      'All photos, videos, audio notes, documents, and signatures are AES-256-GCM encrypted on device.';
+      'All photos, videos, audio notes, documents, and signatures are protected with AES-256-GCM encryption on your phone.';
 
   @override
-  String get digitalSignatureTitle => 'Finger Digital Signature';
+  String get digitalSignatureTitle => 'Sign with Your Finger';
 
   @override
   String get digitalSignatureHint =>
-      'Sign inside the box below. Saved encrypted inside your private ledger.';
+      'Sign inside the box below. It will be encrypted and saved securely.';
 
   @override
   String get clearBtn => 'Clear';
@@ -480,66 +480,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelBtn => 'Cancel';
 
   @override
-  String get consentDialogTitle => 'Person Consent Confirmation';
+  String get consentDialogTitle => 'Confirm Consent';
 
   @override
-  String get reminderTimeLabel => 'Daily Reminder Time';
+  String get reminderTimeLabel => 'Reminder Time';
 
   @override
-  String get reminderScheduleSummary => '7d, 3d, 1d before, due day & overdue';
+  String get reminderScheduleSummary =>
+      '7, 3 and 1 day before, on the due date, and when overdue';
 
   @override
   String get notificationPermissionOk =>
-      'Notifications enabled • Lock screen hides names & amounts';
+      'Notifications are on • Names and amounts stay hidden on the lock screen';
 
   @override
   String get notificationPermissionMissing =>
-      'Notification permission not granted — app still works fully offline.';
+      'Notification permission not granted — everything else still works offline.';
 
   @override
-  String get exactAlarmBtn => 'Allow Exact';
+  String get exactAlarmBtn => 'Allow Exact Alarms';
 
   @override
-  String get rescheduleAllBtn => 'Sync & Reschedule All Reminders';
+  String get rescheduleAllBtn => 'Reset All Reminders';
 
   @override
-  String get remindersScheduledMsg => 'Offline reminders scheduled';
+  String get remindersScheduledMsg => 'Reminders scheduled (offline)';
 
   @override
   String get batteryGuideTitle =>
-      'Battery Optimization Guide (Fix Delayed Reminders)';
+      'Battery Settings Guide (for on-time reminders)';
 
   @override
   String get batteryGuideBody =>
-      'Some Android phones (Xiaomi/MIUI, Samsung, Vivo, Oppo, OnePlus) restrict background alarms to save battery. Tap below to allow SaakhBahi unrestricted battery usage so reminders fire on time even after phone restart.';
+      'Some Android phones (Xiaomi/MIUI, Samsung, Vivo, Oppo, OnePlus) block background reminders to save battery. Tap the button below and set SaakhBahi to Unrestricted / No restrictions, so reminders arrive on time even after a restart.';
 
   @override
   String get openBatterySettingsBtn => 'Open Battery Settings';
 
   @override
-  String get sendMessageTitle => 'Send Reminder Message';
+  String get sendMessageTitle => 'Send Message (SMS / WhatsApp / Email)';
 
   @override
-  String get templateLabel => 'Polite Template';
+  String get templateLabel => 'Choose a Message Template';
 
   @override
-  String get templatePoliteBalance => 'Polite Balance Update';
+  String get templatePoliteBalance => 'Polite Balance Notice';
 
   @override
-  String get templateDueReminder => 'Due Date Gentle Reminder';
+  String get templateDueReminder => 'Due Date Reminder';
 
   @override
-  String get templatePaymentThanks => 'Payment Received Thanks';
+  String get templatePaymentThanks => 'Payment Received — Thank You';
 
   @override
   String get emailSubjectLabel => 'Email Subject';
 
   @override
-  String get messageBodyLabel => 'Message (Editable)';
+  String get messageBodyLabel => 'Message (you can edit this)';
 
   @override
   String get manualSendHint =>
-      'Opens your phone\'s SMS, WhatsApp, or Email app with prefilled text. You always press the final Send button.';
+      'Opens your phone’s SMS, WhatsApp, or Email app with the message already filled in. You press the final Send button yourself.';
 
   @override
   String get openEmailAppBtn => 'Open Email App';
@@ -561,7 +562,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get optionalUpiIdLabel =>
-      'Optional UPI ID for Receipt QR (e.g. name@upi)';
+      'UPI ID (optional, for the QR on PDF receipts — e.g. name@upi)';
 
   @override
   String get exportPdfStatementBtn => 'Export PDF Statement';
@@ -577,17 +578,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unencryptedExportWarning =>
-      'Exported PDF and CSV files are NOT automatically encrypted. Share or store them carefully.';
+      'Exported PDF and CSV files are not encrypted automatically. Store them in a safe place and share them only with people you trust.';
 
   @override
-  String get exportProceedBtn => 'Understand & Export';
+  String get exportProceedBtn => 'I Understand, Export';
 
   @override
   String get backupScreenTitle => 'Encrypted Backup & Restore';
 
   @override
   String get offDeviceCopyReminder =>
-      'Safety Tip: Keep an extra copy of your encrypted .sbak backup outside your phone (PC, USB drive, or another safe storage) in case your phone is lost or damaged.';
+      'Safety tip: Keep an extra copy of your encrypted .sbak backup outside your phone (computer, pen drive, or another safe place) in case your phone is lost or damaged.';
 
   @override
   String get backupFolderLabel => 'Backup Folder';
@@ -596,20 +597,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeBtn => 'Change';
 
   @override
-  String get autoBackupScheduleLabel => 'Automatic Backup Schedule';
+  String get autoBackupScheduleLabel => 'Automatic Backup';
 
   @override
-  String get autoBackupOff => 'Off (Manual Only)';
+  String get autoBackupOff => 'Off (manual backups only)';
 
   @override
-  String get autoBackupDaily => 'Daily Auto-Backup';
+  String get autoBackupDaily => 'Daily automatic backup';
 
   @override
-  String get autoBackupWeekly => 'Weekly Auto-Backup';
+  String get autoBackupWeekly => 'Weekly automatic backup';
 
   @override
   String get backupRetentionInfo =>
-      'Automatically keeps up to the latest 5 encrypted backups (.sbak) using Argon2id + AES-256-GCM.';
+      'Only the 5 most recent backups (.sbak) are kept. They are encrypted with Argon2id + AES-256-GCM.';
 
   @override
   String get createBackupBtn => 'Create Encrypted Backup Now';
@@ -618,23 +619,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBackupBtn => 'Restore from Backup (.sbak)';
 
   @override
-  String get savedBackupsTitle => 'Saved Backups in Folder';
+  String get savedBackupsTitle => 'Backups in This Folder';
 
   @override
-  String get noBackupsYet => 'No encrypted backups saved in this folder yet.';
+  String get noBackupsYet => 'No backups in this folder yet.';
 
   @override
   String get backupCreatedMsg => 'Encrypted backup created';
 
   @override
-  String get backupRestoredMsg => 'Backup verified and restored successfully';
+  String get backupRestoredMsg => 'Backup checked and restored successfully';
 
   @override
   String get backupWrongPasswordError =>
-      'Incorrect backup password. Cannot decrypt backup.';
+      'Incorrect backup password. The backup could not be opened.';
 
   @override
-  String get backupCorruptedError => 'Backup file is corrupted or invalid';
+  String get backupCorruptedError => 'The backup file is damaged or not valid';
 
   @override
   String get connectQrTitle => 'Connect (QR) & .sbahi';
@@ -650,27 +651,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myQrSubtitle =>
-      'Let another SaakhBahi user scan this QR to exchange public keys offline (no server required).';
+      'Ask another SaakhBahi user to scan this QR code. This sets up a secure connection without any server.';
 
   @override
-  String get peerConnectedTitle => 'Peer Connected';
+  String get peerConnectedTitle => 'User Connected';
 
   @override
   String get securityCodeLabel => 'Security Code';
 
   @override
   String get verifySecurityCodeHint =>
-      'Compare this 12-digit code with the other person to confirm a secure connection.';
+      'To confirm the connection is secure, match this 12-digit code with the one on the other person’s phone.';
 
   @override
   String get importSbahiBtn => 'Import .sbahi File';
 
   @override
   String get sbahiImportedPendingMsg =>
-      'Verified .sbahi file imported. Review and Accept or Reject below.';
+      'A verified .sbahi file was received. Choose Accept or Reject below.';
 
   @override
-  String get pendingImportsTitle => 'Pending Approval (.sbahi)';
+  String get pendingImportsTitle => 'Waiting for Your Approval (.sbahi)';
 
   @override
   String get acceptBtn => 'Accept';
@@ -679,11 +680,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rejectBtn => 'Reject';
 
   @override
-  String get connectedPeersTitle => 'Connected SaakhBahi Peers';
+  String get connectedPeersTitle => 'Connected SaakhBahi Users';
 
   @override
   String get noPeersConnected =>
-      'No peers connected yet. Scan a QR code to connect securely.';
+      'No users connected yet. Scan a QR code to connect securely.';
 
   @override
   String get verifiedBadge => 'Verified';
@@ -695,15 +696,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarViewTitle => 'Due Date Calendar';
 
   @override
-  String get shareSbahiToPeerBtn => 'Share .sbahi to Connected Peer';
+  String get shareSbahiToPeerBtn => 'Send .sbahi to Connected User';
 
   @override
-  String get selectPeerDialogTitle => 'Select Connected Peer';
+  String get selectPeerDialogTitle => 'Choose Connected User';
 
   @override
   String get noPeersForShareMsg =>
-      'Connect a SaakhBahi peer via QR first in Settings > Connect (QR).';
+      'First connect a SaakhBahi user by scanning a QR code in Settings > Connect (QR).';
 
   @override
-  String get altPhoneLabel => 'Alternate Phone';
+  String get altPhoneLabel => 'Alternate Phone Number (Optional)';
 }

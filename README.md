@@ -1,25 +1,72 @@
-# साखबही (SaakhBahi) — v1.0.0 Release Ready
+# SaakhBahi
 
-**100% ऑफलाइन, एन्क्रिप्टेड निजी उधार, ब्याज, भुगतान और लेन-देन रिकॉर्ड Android ऐप।**
+**SaakhBahi** is a 100% offline-first, end-to-end encrypted personal ledger, lending, and payment management app built with Flutter for Android. Designed for complete financial privacy, it strips the `INTERNET` permission at the Android manifest level so your accounting data never leaves your device without your explicit action.
 
-> **अस्वीकरण (Disclaimer):** यह ऐप केवल निजी रिकॉर्ड और हिसाब-किताब रखने के लिए है। यह कानूनी सलाह नहीं देता और रिकॉर्ड को पक्के कानूनी सबूत के रूप में स्वीकार किए जाने की गारंटी नहीं देता। यह कोई लोन ऐप नहीं है।
+---
 
-## प्रमुख विशेषताएँ (Phases 1–7 Complete)
-- **Zero Internet & Zero Tracking**: `INTERNET` और `SEND_SMS` परमिशन सख़्ती से हटाई गई हैं। कोई सर्वर, Firebase, विज्ञापन या एनालिटिक्स नहीं।
-- **Bank-Grade Local Security**: Drift + **SQLite3MultipleCiphers** (AES-256), Android Keystore (`flutter_secure_storage`), AES-256-GCM अटैचमेंट वॉल्ट, Argon2id PIN/बैकअप KDF, बायोमेट्रिक लॉक, ऑटो-लॉक, `FLAG_SECURE` स्क्रीनशॉट सुरक्षा, और `android:allowBackup="false"`।
-- **सटीक हिसाब-किताब (Integer Paise)**: शून्य फ़्लोटिंग-पॉइंट त्रुटि; ₹ सैकड़ा प्रति माह व सालाना %; साधारण व चक्रवृद्धि ब्याज; दिन व पूरे महीने; आंशिक भुगतान (पहले ब्याज / पहले मूलधन); ब्याज माफी; 30-दिन Recycle Bin।
-- **एन्क्रिप्टेड अटैचमेंट्स व स्मार्ट रिमाइंडर**: फोटो, वीडियो (25 MB लिमिट), दस्तावेज़, ऑडियो नोट, उंगली से डिजिटल हस्ताक्षर; 7d/3d/1d/उसी दिन/Overdue रिमाइंडर; रीबूट/अपडेट सपोर्ट; लॉक-स्क्रीन प्राइवेसी; बैटरी ऑप्टिमाइज़ेशन गाइड।
-- **कम्युनिकेशन व रिपोर्ट्स**: SMS/WhatsApp/Email विनम्र टेम्पलेट्स, PDF Receipt (वैकल्पिक UPI QR सहित), PDF Statement, Excel/CSV Export (अनएन्क्रिप्टेड चेतावनी सहित), Calendar View और विज़ुअल चार्ट।
-- **ऑफलाइन बैकअप व `.sbahi` पीयर शेयरिंग**: Argon2id + AES-256-GCM `.sbak` बैकअप (5-बैकअप रोटेशन), नॉन-डिस्ट्रक्टिव माइग्रेशन, QR पब्लिक की एक्सचेंज, 12-अंकों का Security Code, और Ed25519+X25519 साइन्ड `.sbahi` शेयरिंग (Accept/Reject व डुप्लिकेट रोकथाम)।
+## Key Highlights (v1.2.0)
 
-## बिल्ड और टेस्ट कमांड्स
-```bash
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter gen-l10n
-flutter analyze
-flutter test
-flutter build appbundle --release
-```
+### 1. Zero-Internet Privacy & Security
+* **Hard Offline Guarantee:** `android.permission.INTERNET` and `android.permission.SEND_SMS` are explicitly removed via `tools:node="remove"` in `AndroidManifest.xml`.
+* **Encrypted Database:** Local SQLite database encrypted with SQLite3MultipleCiphers (`temp_store=MEMORY`, `secure_delete=ON`).
+* **Strong Cryptography:** AES-256-GCM encryption for attachments, backups, and vaults; Ed25519 / X25519 keys for offline peer verification; Android Keystore-backed key management.
+* **App Lock & Screen Security:** Custom PIN keypad with lockout countdown, biometric unlock, one-tap balance privacy masking, and `FLAG_SECURE` screenshot/screen-recording blocking.
+* **Append-Only Audit Trail:** Database-level triggers protect audit logs, peer keys, and messages from tampering.
 
-देखें: `docs/PRIVACY_POLICY.md` और `docs/PLAY_STORE_DECLARATIONS.md`।
+### 2. Database Engine (Schema v2)
+* **Automatic Pre-Migration Backup:** Creates a safety copy before upgrading schemas (`v1 -> v2`).
+* **Integrity Triggers & Indexed SQL Search:** Validates entries at the DB layer and searches across name, phone, address, shop, and father/husband name.
+* **Safe Recycle Bin & Cleanup:** Cascades person/loan deletions, supports bulk restore, and returns orphaned encrypted attachment paths during purge.
+
+### 3. Accounting, Dashboard & Modern UI
+* **Exact Integer-Paise Engine:** Zero rounding errors across principal, simple/compound interest, discounts, and partial repayments.
+* **Aurora Dashboard & Glass Navigation:** Net balance hero card with receive/give split bar, overdue badges, state-preserving tabs, and privacy toggle.
+* **Fast Entries & Payments:** Searchable person picker with inline person creation, quick-amount chips, due-date presets, overpayment guard, and full/half/interest-only/principal-only shortcuts.
+* **Bilingual Interface:** Switch between English and Hindi inside Settings while keeping the app branded as **SaakhBahi**.
+
+### 4. Reports, Calendar & Reminders
+* **Branded PDF Receipts & CSV Export:** Embedded Noto Sans and Noto Sans Devanagari fonts for crisp `₹` currency symbols and Hindi/English text, status badges, repayment bars, and detailed CSV spreadsheets.
+* **Calendar & Reminders:** Month-swipe calendar highlighting overdue dates, summary totals, and ready-to-share WhatsApp/SMS reminder templates.
+
+### 5. Attachments, Contacts, Sync & Vaults
+* **Encrypted Attachments:** Photos, videos, PDFs, and voice notes (up to 5 min) with immediate cache cleanup, image zoom, and external PDF/video viewing via `open_filex`.
+* **Native Contact Picker & Encrypted Contacts Vault:** Pick contacts via the system picker with zero extra permissions, or manage contacts in an isolated encrypted vault with last-10-digit matching.
+* **Offline QR Sync, Self Profile Vault & Backup Hub:** Cryptographically signed `.sbahi` peer sync, encrypted personal/income/EMI profile vault, and password-protected `.sbak` backups with manual export workflows.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Flutter (Dart 3) |
+| **State Management** | Riverpod |
+| **Database** | Drift + SQLite3MultipleCiphers (Schema v2) |
+| **Security** | AES-256-GCM, Ed25519/X25519, Biometrics, Secure Storage |
+| **Exports & Media** | `pdf`, Noto Fonts, `open_filex`, `file_picker`, `mobile_scanner` |
+| **CI/CD** | GitHub Actions Automated Release APK Pipeline |
+
+---
+
+## Build & Release
+
+Run local verification before releasing:
+
+    flutter pub get
+    flutter gen-l10n
+    dart run build_runner build
+    flutter analyze --no-fatal-infos --no-fatal-warnings lib
+
+To trigger an automated APK release via `.github/workflows/release.yml`, bump `version:` in `pubspec.yaml` and push a new `v*` tag:
+
+    git add .
+    git commit -m "Release v1.2.0"
+    git push origin main
+    git tag v1.2.0
+    git push origin v1.2.0
+
+---
+
+## License
+
+See [LICENSE](LICENSE) for full license terms.

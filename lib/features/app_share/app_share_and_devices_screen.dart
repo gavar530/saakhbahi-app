@@ -1,3 +1,4 @@
+import '../connect/connect_qr_screen.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -126,12 +127,12 @@ class _AppShareAndDevicesScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(_t(isHi, 'साखबही ऐप शेयर करें', 'Share SaakhBahi App'),
+                    Text(_t(isHi, 'SaakhBahi ऐप शेयर करें', 'Share SaakhBahi App'),
                         style: text.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Text(
                       _t(isHi,
-                          'दोस्तों या परिवार के साथ साखबही APK / GitHub लिंक शेयर करें।',
+                          'दोस्तों या परिवार के साथ SaakhBahi APK / GitHub लिंक शेयर करें।',
                           'Share the SaakhBahi download link with friends or family.'),
                       style: text.bodySmall,
                     ),
@@ -271,7 +272,7 @@ class _AppShareAndDevicesScreenState
                     Text(
                       _t(
                         isHi,
-                        'डेस्कटॉप या दूसरे फोन के साखबही से यह QR स्कैन करें (एंड-टू-एंड एन्क्रिप्टेड कनेक्शन)।',
+                        'डेस्कटॉप या दूसरे फोन के SaakhBahi से यह QR स्कैन करें (एंड-टू-एंड एन्क्रिप्टेड कनेक्शन)।',
                         'Scan this QR from SaakhBahi on your Desktop or second mobile for E2EE pairing.',
                       ),
                       textAlign: TextAlign.center,

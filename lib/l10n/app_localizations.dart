@@ -104,7 +104,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTagline.
   ///
   /// In en, this message translates to:
-  /// **'Private Offline Ledger & Interest Tracker'**
+  /// **'Private, Secure & Offline Ledger'**
   String get appTagline;
 
   /// No description provided for @onboardingWelcomeTitle.
@@ -116,7 +116,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWelcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Keep private, encrypted records of money lent, borrowed, interest, and repayments — 100% offline on your device.'**
+  /// **'Keep a private, encrypted record of money you lend or borrow, interest, and repayments — 100% offline on your phone.'**
   String get onboardingWelcomeSubtitle;
 
   /// No description provided for @chooseLanguage.
@@ -128,7 +128,7 @@ abstract class AppLocalizations {
   /// No description provided for @hindiLabel.
   ///
   /// In en, this message translates to:
-  /// **'हिन्दी (Hindi)'**
+  /// **'हिंदी (Hindi)'**
   String get hindiLabel;
 
   /// No description provided for @englishLabel.
@@ -170,7 +170,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileStepSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Used to personalize receipts and polite reminder templates. You can skip and edit anytime in Settings.'**
+  /// **'Used to fill in your name on receipts and reminder messages. You can skip this and change it anytime in Settings.'**
   String get profileStepSubtitle;
 
   /// No description provided for @fullNameLabel.
@@ -218,13 +218,13 @@ abstract class AppLocalizations {
   /// No description provided for @securityStepSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Protect your private ledger with a PIN, biometrics, and automatic lock.'**
+  /// **'Protect your private ledger with a PIN, fingerprint / face unlock, and auto-lock.'**
   String get securityStepSubtitle;
 
   /// No description provided for @enterPinLabel.
   ///
   /// In en, this message translates to:
-  /// **'Create 4 to 6 digit PIN'**
+  /// **'Create a 4 to 6 digit PIN'**
   String get enterPinLabel;
 
   /// No description provided for @confirmPinLabel.
@@ -248,19 +248,19 @@ abstract class AppLocalizations {
   /// No description provided for @enableBiometricLabel.
   ///
   /// In en, this message translates to:
-  /// **'Enable Fingerprint / Biometric Unlock'**
+  /// **'Turn on fingerprint / face unlock'**
   String get enableBiometricLabel;
 
   /// No description provided for @biometricUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Biometric hardware not enrolled on this device'**
+  /// **'No fingerprint or face unlock is set up on this phone'**
   String get biometricUnavailable;
 
   /// No description provided for @autoLockLabel.
   ///
   /// In en, this message translates to:
-  /// **'Auto-Lock Timer'**
+  /// **'Lock the app automatically after'**
   String get autoLockLabel;
 
   /// No description provided for @autoLockImmediate.
@@ -290,7 +290,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockScreenshotsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Block Screenshots & Screen Recording'**
+  /// **'Block screenshots & screen recording'**
   String get blockScreenshotsLabel;
 
   /// No description provided for @backupPasswordStepTitle.
@@ -302,7 +302,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupPasswordStepSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Used to encrypt your offline backups with Argon2id + AES-256-GCM.'**
+  /// **'Your backups stay offline and are locked with strong encryption (Argon2id + AES-256-GCM).'**
   String get backupPasswordStepSubtitle;
 
   /// No description provided for @backupPasswordLabel.
@@ -332,13 +332,13 @@ abstract class AppLocalizations {
   /// No description provided for @backupPasswordWarning.
   ///
   /// In en, this message translates to:
-  /// **'Important: SaakhBahi is 100% offline and cannot recover forgotten passwords. If you forget your backup password, your encrypted backup files can NEVER be opened.'**
+  /// **'Important: SaakhBahi works 100% offline, so it cannot reset or recover your password. If you forget your backup password, your encrypted backups can NEVER be opened. Write it down and keep it somewhere safe.'**
   String get backupPasswordWarning;
 
   /// No description provided for @backupPasswordAck.
   ///
   /// In en, this message translates to:
-  /// **'I understand that forgetting this password makes backups unrecoverable.'**
+  /// **'I understand that if I forget this password, my backups can never be opened.'**
   String get backupPasswordAck;
 
   /// No description provided for @lockScreenTitle.
@@ -350,13 +350,13 @@ abstract class AppLocalizations {
   /// No description provided for @lockScreenSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter your PIN to unlock your encrypted ledger'**
+  /// **'Enter your PIN to open your secure ledger'**
   String get lockScreenSubtitle;
 
   /// No description provided for @unlockWithBiometric.
   ///
   /// In en, this message translates to:
-  /// **'Unlock with Biometrics'**
+  /// **'Unlock with fingerprint / face'**
   String get unlockWithBiometric;
 
   /// No description provided for @wrongPinError.
@@ -368,7 +368,7 @@ abstract class AppLocalizations {
   /// No description provided for @tooManyAttemptsError.
   ///
   /// In en, this message translates to:
-  /// **'Too many failed attempts. Try again in {seconds}s.'**
+  /// **'Too many wrong attempts. Please try again in {seconds} seconds.'**
   String tooManyAttemptsError(int seconds);
 
   /// No description provided for @navHome.
@@ -416,13 +416,13 @@ abstract class AppLocalizations {
   /// No description provided for @encryptedOfflineBadge.
   ///
   /// In en, this message translates to:
-  /// **'100% Offline • AES-256 Encrypted'**
+  /// **'100% Offline • Protected with AES-256 encryption'**
   String get encryptedOfflineBadge;
 
   /// No description provided for @legalDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'This app is strictly for personal record-keeping and accounting. It does not provide legal advice and does not guarantee that records will be accepted as binding legal proof.'**
+  /// **'This app is only for keeping your personal records and accounts. It does not give legal advice, and there is no guarantee that its records will be accepted as proof in court.'**
   String get legalDisclaimer;
 
   /// No description provided for @settingsTitle.
@@ -458,13 +458,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLowRam.
   ///
   /// In en, this message translates to:
-  /// **'Reduce Blur (Low-RAM Mode)'**
+  /// **'Low-RAM Mode (reduce blur)'**
   String get settingsLowRam;
 
   /// No description provided for @settingsLowRamSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Improves smoothness on budget Android devices'**
+  /// **'Makes the app run smoother on budget Android phones.'**
   String get settingsLowRamSubtitle;
 
   /// No description provided for @settingsLockNow.
@@ -476,7 +476,7 @@ abstract class AppLocalizations {
   /// No description provided for @phase1ReadyBanner.
   ///
   /// In en, this message translates to:
-  /// **'Phase 1 Foundation Active: Encrypted Database, Keystore, Onboarding & App Lock are live. Accounting & Ledger modules unlock in Phase 2.'**
+  /// **'The core features are ready: encrypted database, secure key storage (Keystore), setup and app lock are active. Ledger and interest features will be added in the next phase.'**
   String get phase1ReadyBanner;
 
   /// No description provided for @peopleTitle.
@@ -506,19 +506,19 @@ abstract class AppLocalizations {
   /// No description provided for @emptyPeopleTitle.
   ///
   /// In en, this message translates to:
-  /// **'No people added yet. Tap Add Person to create your first account.'**
+  /// **'No people added yet. Tap “Add Person” to create your first account.'**
   String get emptyPeopleTitle;
 
   /// No description provided for @detailedProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Detailed Profile (Puri Kundli)'**
+  /// **'Detailed Profile'**
   String get detailedProfileTitle;
 
   /// No description provided for @detailedProfileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Optional private details — never shared in .sbahi exports'**
+  /// **'Optional. These private details are never shared with other users or included in .sbahi files.'**
   String get detailedProfileSubtitle;
 
   /// No description provided for @fatherSpouseLabel.
@@ -542,7 +542,7 @@ abstract class AppLocalizations {
   /// No description provided for @guarantorPhoneLabel.
   ///
   /// In en, this message translates to:
-  /// **'Guarantor Mobile'**
+  /// **'Guarantor Mobile Number'**
   String get guarantorPhoneLabel;
 
   /// No description provided for @witnessNameLabel.
@@ -554,13 +554,13 @@ abstract class AppLocalizations {
   /// No description provided for @witnessPhoneLabel.
   ///
   /// In en, this message translates to:
-  /// **'Witness Mobile'**
+  /// **'Witness Mobile Number'**
   String get witnessPhoneLabel;
 
   /// No description provided for @additionalReferenceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Additional Reference / ID Note'**
+  /// **'Additional ID / Reference Note'**
   String get additionalReferenceLabel;
 
   /// No description provided for @privateNotesLabel.
@@ -572,7 +572,7 @@ abstract class AppLocalizations {
   /// No description provided for @idConsentLabel.
   ///
   /// In en, this message translates to:
-  /// **'ID / sensitive details added with this person\'s explicit consent'**
+  /// **'ID or sensitive details are added with this person’s consent'**
   String get idConsentLabel;
 
   /// No description provided for @requiredFieldError.
@@ -584,7 +584,7 @@ abstract class AppLocalizations {
   /// No description provided for @invalidAmountError.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid positive amount.'**
+  /// **'Enter a valid amount greater than zero.'**
   String get invalidAmountError;
 
   /// No description provided for @saveBtn.
@@ -602,7 +602,7 @@ abstract class AppLocalizations {
   /// No description provided for @entryDetailTitle.
   ///
   /// In en, this message translates to:
-  /// **'Entry Detail'**
+  /// **'Entry Details'**
   String get entryDetailTitle;
 
   /// No description provided for @moneyGivenLabel.
@@ -650,7 +650,7 @@ abstract class AppLocalizations {
   /// No description provided for @interestModeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Interest Calculation'**
+  /// **'Interest Method'**
   String get interestModeLabel;
 
   /// No description provided for @interestNone.
@@ -662,25 +662,25 @@ abstract class AppLocalizations {
   /// No description provided for @interestPer100Month.
   ///
   /// In en, this message translates to:
-  /// **'₹ per ₹100 / month (Saikda)'**
+  /// **'Saikda (₹ per ₹100 every month)'**
   String get interestPer100Month;
 
   /// No description provided for @interestAnnualPercent.
   ///
   /// In en, this message translates to:
-  /// **'Annual Percentage (% p.a.)'**
+  /// **'Yearly rate (% per year)'**
   String get interestAnnualPercent;
 
   /// No description provided for @ratePer100Hint.
   ///
   /// In en, this message translates to:
-  /// **'₹ per ₹100 per month (e.g. 2)'**
+  /// **'Interest per ₹100 per month (e.g. 2)'**
   String get ratePer100Hint;
 
   /// No description provided for @rateAnnualHint.
   ///
   /// In en, this message translates to:
-  /// **'Annual rate % (e.g. 12)'**
+  /// **'Yearly rate in % (e.g. 12)'**
   String get rateAnnualHint;
 
   /// No description provided for @interestTypeLabel.
@@ -698,13 +698,13 @@ abstract class AppLocalizations {
   /// No description provided for @interestCompound.
   ///
   /// In en, this message translates to:
-  /// **'Compound Interest'**
+  /// **'Compound Interest (interest on interest)'**
   String get interestCompound;
 
   /// No description provided for @timeCalcLabel.
   ///
   /// In en, this message translates to:
-  /// **'Time Basis'**
+  /// **'Count Time By'**
   String get timeCalcLabel;
 
   /// No description provided for @timeFullMonths.
@@ -722,13 +722,13 @@ abstract class AppLocalizations {
   /// No description provided for @estimatedInterestLabel.
   ///
   /// In en, this message translates to:
-  /// **'Estimated Interest (to due date / 1 mo)'**
+  /// **'Estimated Interest (till due date, or 1 month if no due date)'**
   String get estimatedInterestLabel;
 
   /// No description provided for @paymentModeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Payment Mode'**
+  /// **'Payment Method'**
   String get paymentModeLabel;
 
   /// No description provided for @modeCash.
@@ -752,7 +752,7 @@ abstract class AppLocalizations {
   /// No description provided for @entrySavedMsg.
   ///
   /// In en, this message translates to:
-  /// **'Entry saved to encrypted ledger.'**
+  /// **'Entry saved to your encrypted ledger.'**
   String get entrySavedMsg;
 
   /// No description provided for @transactionsHistoryTitle.
@@ -788,7 +788,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusPartiallyPaid.
   ///
   /// In en, this message translates to:
-  /// **'Partially Paid'**
+  /// **'Partly Paid'**
   String get statusPartiallyPaid;
 
   /// No description provided for @statusOverdue.
@@ -800,7 +800,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusPaid.
   ///
   /// In en, this message translates to:
-  /// **'Paid'**
+  /// **'Fully Paid'**
   String get statusPaid;
 
   /// No description provided for @addPaymentBtn.
@@ -836,7 +836,7 @@ abstract class AppLocalizations {
   /// No description provided for @totalPaidLabel.
   ///
   /// In en, this message translates to:
-  /// **'Total Paid'**
+  /// **'Total Paid So Far'**
   String get totalPaidLabel;
 
   /// No description provided for @totalOutstandingLabel.
@@ -884,7 +884,7 @@ abstract class AppLocalizations {
   /// No description provided for @thisMonthInterestLabel.
   ///
   /// In en, this message translates to:
-  /// **'This Month Interest'**
+  /// **'Interest This Month'**
   String get thisMonthInterestLabel;
 
   /// No description provided for @recentTransactionsTitle.
@@ -896,7 +896,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyDueDatesTitle.
   ///
   /// In en, this message translates to:
-  /// **'No upcoming or overdue due dates.'**
+  /// **'No upcoming or overdue dates.'**
   String get emptyDueDatesTitle;
 
   /// No description provided for @recycleBinTitle.
@@ -908,7 +908,7 @@ abstract class AppLocalizations {
   /// No description provided for @recycleBinSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Deleted accounts and entries stay here safely for 30 days before permanent removal.'**
+  /// **'Deleted accounts and entries are kept here safely for 30 days, then removed permanently.'**
   String get recycleBinSubtitle;
 
   /// No description provided for @recycleBinEmpty.
@@ -938,7 +938,7 @@ abstract class AppLocalizations {
   /// No description provided for @attachVideo.
   ///
   /// In en, this message translates to:
-  /// **'Video (max 25MB)'**
+  /// **'Video (max 25 MB)'**
   String get attachVideo;
 
   /// No description provided for @attachDocument.
@@ -956,7 +956,7 @@ abstract class AppLocalizations {
   /// No description provided for @stopRecording.
   ///
   /// In en, this message translates to:
-  /// **'Stop Rec'**
+  /// **'Stop Recording'**
   String get stopRecording;
 
   /// No description provided for @attachSignature.
@@ -968,19 +968,19 @@ abstract class AppLocalizations {
   /// No description provided for @emptyAttachmentsHint.
   ///
   /// In en, this message translates to:
-  /// **'All photos, videos, audio notes, documents, and signatures are AES-256-GCM encrypted on device.'**
+  /// **'All photos, videos, audio notes, documents, and signatures are protected with AES-256-GCM encryption on your phone.'**
   String get emptyAttachmentsHint;
 
   /// No description provided for @digitalSignatureTitle.
   ///
   /// In en, this message translates to:
-  /// **'Finger Digital Signature'**
+  /// **'Sign with Your Finger'**
   String get digitalSignatureTitle;
 
   /// No description provided for @digitalSignatureHint.
   ///
   /// In en, this message translates to:
-  /// **'Sign inside the box below. Saved encrypted inside your private ledger.'**
+  /// **'Sign inside the box below. It will be encrypted and saved securely.'**
   String get digitalSignatureHint;
 
   /// No description provided for @clearBtn.
@@ -998,61 +998,61 @@ abstract class AppLocalizations {
   /// No description provided for @consentDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Person Consent Confirmation'**
+  /// **'Confirm Consent'**
   String get consentDialogTitle;
 
   /// No description provided for @reminderTimeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Daily Reminder Time'**
+  /// **'Reminder Time'**
   String get reminderTimeLabel;
 
   /// No description provided for @reminderScheduleSummary.
   ///
   /// In en, this message translates to:
-  /// **'7d, 3d, 1d before, due day & overdue'**
+  /// **'7, 3 and 1 day before, on the due date, and when overdue'**
   String get reminderScheduleSummary;
 
   /// No description provided for @notificationPermissionOk.
   ///
   /// In en, this message translates to:
-  /// **'Notifications enabled • Lock screen hides names & amounts'**
+  /// **'Notifications are on • Names and amounts stay hidden on the lock screen'**
   String get notificationPermissionOk;
 
   /// No description provided for @notificationPermissionMissing.
   ///
   /// In en, this message translates to:
-  /// **'Notification permission not granted — app still works fully offline.'**
+  /// **'Notification permission not granted — everything else still works offline.'**
   String get notificationPermissionMissing;
 
   /// No description provided for @exactAlarmBtn.
   ///
   /// In en, this message translates to:
-  /// **'Allow Exact'**
+  /// **'Allow Exact Alarms'**
   String get exactAlarmBtn;
 
   /// No description provided for @rescheduleAllBtn.
   ///
   /// In en, this message translates to:
-  /// **'Sync & Reschedule All Reminders'**
+  /// **'Reset All Reminders'**
   String get rescheduleAllBtn;
 
   /// No description provided for @remindersScheduledMsg.
   ///
   /// In en, this message translates to:
-  /// **'Offline reminders scheduled'**
+  /// **'Reminders scheduled (offline)'**
   String get remindersScheduledMsg;
 
   /// No description provided for @batteryGuideTitle.
   ///
   /// In en, this message translates to:
-  /// **'Battery Optimization Guide (Fix Delayed Reminders)'**
+  /// **'Battery Settings Guide (for on-time reminders)'**
   String get batteryGuideTitle;
 
   /// No description provided for @batteryGuideBody.
   ///
   /// In en, this message translates to:
-  /// **'Some Android phones (Xiaomi/MIUI, Samsung, Vivo, Oppo, OnePlus) restrict background alarms to save battery. Tap below to allow SaakhBahi unrestricted battery usage so reminders fire on time even after phone restart.'**
+  /// **'Some Android phones (Xiaomi/MIUI, Samsung, Vivo, Oppo, OnePlus) block background reminders to save battery. Tap the button below and set SaakhBahi to Unrestricted / No restrictions, so reminders arrive on time even after a restart.'**
   String get batteryGuideBody;
 
   /// No description provided for @openBatterySettingsBtn.
@@ -1064,31 +1064,31 @@ abstract class AppLocalizations {
   /// No description provided for @sendMessageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send Reminder Message'**
+  /// **'Send Message (SMS / WhatsApp / Email)'**
   String get sendMessageTitle;
 
   /// No description provided for @templateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Polite Template'**
+  /// **'Choose a Message Template'**
   String get templateLabel;
 
   /// No description provided for @templatePoliteBalance.
   ///
   /// In en, this message translates to:
-  /// **'Polite Balance Update'**
+  /// **'Polite Balance Notice'**
   String get templatePoliteBalance;
 
   /// No description provided for @templateDueReminder.
   ///
   /// In en, this message translates to:
-  /// **'Due Date Gentle Reminder'**
+  /// **'Due Date Reminder'**
   String get templateDueReminder;
 
   /// No description provided for @templatePaymentThanks.
   ///
   /// In en, this message translates to:
-  /// **'Payment Received Thanks'**
+  /// **'Payment Received — Thank You'**
   String get templatePaymentThanks;
 
   /// No description provided for @emailSubjectLabel.
@@ -1100,13 +1100,13 @@ abstract class AppLocalizations {
   /// No description provided for @messageBodyLabel.
   ///
   /// In en, this message translates to:
-  /// **'Message (Editable)'**
+  /// **'Message (you can edit this)'**
   String get messageBodyLabel;
 
   /// No description provided for @manualSendHint.
   ///
   /// In en, this message translates to:
-  /// **'Opens your phone\'s SMS, WhatsApp, or Email app with prefilled text. You always press the final Send button.'**
+  /// **'Opens your phone’s SMS, WhatsApp, or Email app with the message already filled in. You press the final Send button yourself.'**
   String get manualSendHint;
 
   /// No description provided for @openEmailAppBtn.
@@ -1148,7 +1148,7 @@ abstract class AppLocalizations {
   /// No description provided for @optionalUpiIdLabel.
   ///
   /// In en, this message translates to:
-  /// **'Optional UPI ID for Receipt QR (e.g. name@upi)'**
+  /// **'UPI ID (optional, for the QR on PDF receipts — e.g. name@upi)'**
   String get optionalUpiIdLabel;
 
   /// No description provided for @exportPdfStatementBtn.
@@ -1178,13 +1178,13 @@ abstract class AppLocalizations {
   /// No description provided for @unencryptedExportWarning.
   ///
   /// In en, this message translates to:
-  /// **'Exported PDF and CSV files are NOT automatically encrypted. Share or store them carefully.'**
+  /// **'Exported PDF and CSV files are not encrypted automatically. Store them in a safe place and share them only with people you trust.'**
   String get unencryptedExportWarning;
 
   /// No description provided for @exportProceedBtn.
   ///
   /// In en, this message translates to:
-  /// **'Understand & Export'**
+  /// **'I Understand, Export'**
   String get exportProceedBtn;
 
   /// No description provided for @backupScreenTitle.
@@ -1196,7 +1196,7 @@ abstract class AppLocalizations {
   /// No description provided for @offDeviceCopyReminder.
   ///
   /// In en, this message translates to:
-  /// **'Safety Tip: Keep an extra copy of your encrypted .sbak backup outside your phone (PC, USB drive, or another safe storage) in case your phone is lost or damaged.'**
+  /// **'Safety tip: Keep an extra copy of your encrypted .sbak backup outside your phone (computer, pen drive, or another safe place) in case your phone is lost or damaged.'**
   String get offDeviceCopyReminder;
 
   /// No description provided for @backupFolderLabel.
@@ -1214,31 +1214,31 @@ abstract class AppLocalizations {
   /// No description provided for @autoBackupScheduleLabel.
   ///
   /// In en, this message translates to:
-  /// **'Automatic Backup Schedule'**
+  /// **'Automatic Backup'**
   String get autoBackupScheduleLabel;
 
   /// No description provided for @autoBackupOff.
   ///
   /// In en, this message translates to:
-  /// **'Off (Manual Only)'**
+  /// **'Off (manual backups only)'**
   String get autoBackupOff;
 
   /// No description provided for @autoBackupDaily.
   ///
   /// In en, this message translates to:
-  /// **'Daily Auto-Backup'**
+  /// **'Daily automatic backup'**
   String get autoBackupDaily;
 
   /// No description provided for @autoBackupWeekly.
   ///
   /// In en, this message translates to:
-  /// **'Weekly Auto-Backup'**
+  /// **'Weekly automatic backup'**
   String get autoBackupWeekly;
 
   /// No description provided for @backupRetentionInfo.
   ///
   /// In en, this message translates to:
-  /// **'Automatically keeps up to the latest 5 encrypted backups (.sbak) using Argon2id + AES-256-GCM.'**
+  /// **'Only the 5 most recent backups (.sbak) are kept. They are encrypted with Argon2id + AES-256-GCM.'**
   String get backupRetentionInfo;
 
   /// No description provided for @createBackupBtn.
@@ -1256,13 +1256,13 @@ abstract class AppLocalizations {
   /// No description provided for @savedBackupsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Saved Backups in Folder'**
+  /// **'Backups in This Folder'**
   String get savedBackupsTitle;
 
   /// No description provided for @noBackupsYet.
   ///
   /// In en, this message translates to:
-  /// **'No encrypted backups saved in this folder yet.'**
+  /// **'No backups in this folder yet.'**
   String get noBackupsYet;
 
   /// No description provided for @backupCreatedMsg.
@@ -1274,19 +1274,19 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestoredMsg.
   ///
   /// In en, this message translates to:
-  /// **'Backup verified and restored successfully'**
+  /// **'Backup checked and restored successfully'**
   String get backupRestoredMsg;
 
   /// No description provided for @backupWrongPasswordError.
   ///
   /// In en, this message translates to:
-  /// **'Incorrect backup password. Cannot decrypt backup.'**
+  /// **'Incorrect backup password. The backup could not be opened.'**
   String get backupWrongPasswordError;
 
   /// No description provided for @backupCorruptedError.
   ///
   /// In en, this message translates to:
-  /// **'Backup file is corrupted or invalid'**
+  /// **'The backup file is damaged or not valid'**
   String get backupCorruptedError;
 
   /// No description provided for @connectQrTitle.
@@ -1316,13 +1316,13 @@ abstract class AppLocalizations {
   /// No description provided for @myQrSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Let another SaakhBahi user scan this QR to exchange public keys offline (no server required).'**
+  /// **'Ask another SaakhBahi user to scan this QR code. This sets up a secure connection without any server.'**
   String get myQrSubtitle;
 
   /// No description provided for @peerConnectedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Peer Connected'**
+  /// **'User Connected'**
   String get peerConnectedTitle;
 
   /// No description provided for @securityCodeLabel.
@@ -1334,7 +1334,7 @@ abstract class AppLocalizations {
   /// No description provided for @verifySecurityCodeHint.
   ///
   /// In en, this message translates to:
-  /// **'Compare this 12-digit code with the other person to confirm a secure connection.'**
+  /// **'To confirm the connection is secure, match this 12-digit code with the one on the other person’s phone.'**
   String get verifySecurityCodeHint;
 
   /// No description provided for @importSbahiBtn.
@@ -1346,13 +1346,13 @@ abstract class AppLocalizations {
   /// No description provided for @sbahiImportedPendingMsg.
   ///
   /// In en, this message translates to:
-  /// **'Verified .sbahi file imported. Review and Accept or Reject below.'**
+  /// **'A verified .sbahi file was received. Choose Accept or Reject below.'**
   String get sbahiImportedPendingMsg;
 
   /// No description provided for @pendingImportsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Pending Approval (.sbahi)'**
+  /// **'Waiting for Your Approval (.sbahi)'**
   String get pendingImportsTitle;
 
   /// No description provided for @acceptBtn.
@@ -1370,13 +1370,13 @@ abstract class AppLocalizations {
   /// No description provided for @connectedPeersTitle.
   ///
   /// In en, this message translates to:
-  /// **'Connected SaakhBahi Peers'**
+  /// **'Connected SaakhBahi Users'**
   String get connectedPeersTitle;
 
   /// No description provided for @noPeersConnected.
   ///
   /// In en, this message translates to:
-  /// **'No peers connected yet. Scan a QR code to connect securely.'**
+  /// **'No users connected yet. Scan a QR code to connect securely.'**
   String get noPeersConnected;
 
   /// No description provided for @verifiedBadge.
@@ -1400,25 +1400,25 @@ abstract class AppLocalizations {
   /// No description provided for @shareSbahiToPeerBtn.
   ///
   /// In en, this message translates to:
-  /// **'Share .sbahi to Connected Peer'**
+  /// **'Send .sbahi to Connected User'**
   String get shareSbahiToPeerBtn;
 
   /// No description provided for @selectPeerDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Select Connected Peer'**
+  /// **'Choose Connected User'**
   String get selectPeerDialogTitle;
 
   /// No description provided for @noPeersForShareMsg.
   ///
   /// In en, this message translates to:
-  /// **'Connect a SaakhBahi peer via QR first in Settings > Connect (QR).'**
+  /// **'First connect a SaakhBahi user by scanning a QR code in Settings > Connect (QR).'**
   String get noPeersForShareMsg;
 
   /// No description provided for @altPhoneLabel.
   ///
   /// In en, this message translates to:
-  /// **'Alternate Phone'**
+  /// **'Alternate Phone Number (Optional)'**
   String get altPhoneLabel;
 }
 

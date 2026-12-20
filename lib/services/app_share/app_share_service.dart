@@ -7,12 +7,12 @@ class AppShareService {
     required bool isHindi,
   }) async {
     final text = isHindi
-        ? 'साखबही (SaakhBahi) — 100% सुरक्षित व एन्क्रिप्टेड निजी उधार और ब्याज हिसाब-किताब ऐप। डाउनलोड करें: $appDownloadUrl'
+        ? 'SaakhBahi — 100% सुरक्षित व एन्क्रिप्टेड निजी उधार और ब्याज हिसाब-किताब ऐप। डाउनलोड करें: $appDownloadUrl'
         : 'SaakhBahi — 100% private, encrypted offline ledger & interest tracker. Download: $appDownloadUrl';
     await SharePlus.instance.share(
       ShareParams(
         text: text,
-        subject: isHindi ? 'साखबही ऐप शेयर करें' : 'Share SaakhBahi App',
+        subject: isHindi ? 'SaakhBahi ऐप शेयर करें' : 'Share SaakhBahi App',
       ),
     );
   }

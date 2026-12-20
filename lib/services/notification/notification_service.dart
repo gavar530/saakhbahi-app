@@ -66,11 +66,11 @@ class ReminderPlanner {
       );
       if (!scheduledAt.isAfter(now)) continue;
 
-      final unlockedTitle = isHindi ? 'साखबही भुगतान रिमाइंडर' : 'SaakhBahi Payment Reminder';
+      final unlockedTitle = isHindi ? 'SaakhBahi भुगतान रिमाइंडर' : 'SaakhBahi Payment Reminder';
       final unlockedBody = _bodyForOffset(offset, isHindi);
 
       // Lock-screen public strings NEVER include person names or rupee amounts.
-      final publicTitle = isHindi ? 'साखबही' : 'SaakhBahi';
+      final publicTitle = isHindi ? 'SaakhBahi' : 'SaakhBahi';
       final publicBody = isHindi
           ? 'आपके पास एक निजी रिमाइंडर है। देखने के लिए ऐप अनलॉक करें।'
           : 'You have a private reminder. Unlock app to view details.';
